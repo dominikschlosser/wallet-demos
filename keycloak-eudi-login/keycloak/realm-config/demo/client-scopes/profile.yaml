@@ -1,0 +1,176 @@
+attributes:
+  consent.screen.text: ${profileScopeConsentText}
+  include.in.token.scope: 'true'
+  display.on.consent.screen: 'true'
+description: 'OpenID Connect built-in scope: profile'
+id: profile
+name: profile
+protocol: openid-connect
+protocolMappers:
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+  id: 53c1683c-4c8c-4cf7-9ee2-7ff567951f6f
+  isUpdated: false
+  name: full name
+  protocolMapper: oidc-full-name-mapper
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    user.attribute: lastName
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+    claim.name: family_name
+    jsonType.label: String
+  id: 8e201f00-8af6-4149-a269-06c41e1b3891
+  isUpdated: false
+  name: family name
+  protocolMapper: oidc-usermodel-attribute-mapper
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    user.attribute: firstName
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+    claim.name: given_name
+    jsonType.label: String
+  id: 4632716d-2d52-457d-89b3-f31d3f902f0e
+  isUpdated: false
+  name: given name
+  protocolMapper: oidc-usermodel-attribute-mapper
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    user.attribute: middleName
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+    claim.name: middle_name
+    jsonType.label: String
+  id: f171bf54-038e-4af3-8357-600bcd16be1b
+  isUpdated: false
+  name: middle name
+  protocolMapper: oidc-usermodel-attribute-mapper
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    user.attribute: nickname
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+    claim.name: nickname
+    jsonType.label: String
+  id: fee65837-6353-425a-a7fa-2d4f52f72948
+  isUpdated: false
+  name: nickname
+  protocolMapper: oidc-usermodel-attribute-mapper
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    user.attribute: username
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+    claim.name: preferred_username
+    jsonType.label: String
+  id: 8f86e3d1-bbc4-472e-a90b-45ec71eba4d4
+  isUpdated: false
+  name: username
+  protocolMapper: oidc-usermodel-attribute-mapper
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    user.attribute: profile
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+    claim.name: profile
+    jsonType.label: String
+  id: 58866af9-ee28-48f0-a0ee-07f960f7cead
+  isUpdated: false
+  name: profile
+  protocolMapper: oidc-usermodel-attribute-mapper
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    user.attribute: picture
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+    claim.name: picture
+    jsonType.label: String
+  id: f99cec0d-e937-4ae5-ab18-a7a0ff38e193
+  isUpdated: false
+  name: picture
+  protocolMapper: oidc-usermodel-attribute-mapper
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    user.attribute: website
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+    claim.name: website
+    jsonType.label: String
+  id: c79714d7-1f3b-479f-8893-96f1cdbc94c9
+  isUpdated: false
+  name: website
+  protocolMapper: oidc-usermodel-attribute-mapper
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    user.attribute: gender
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+    claim.name: gender
+    jsonType.label: String
+  id: 3274771c-7953-41d6-960c-e5618dde07b7
+  isUpdated: false
+  name: gender
+  protocolMapper: oidc-usermodel-attribute-mapper
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    user.attribute: birthdate
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+    claim.name: birthdate
+    jsonType.label: String
+  id: 2582906f-8069-4115-9599-b19db4c88f67
+  isUpdated: false
+  name: birthdate
+  protocolMapper: oidc-usermodel-attribute-mapper
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    user.attribute: zoneinfo
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+    claim.name: zoneinfo
+    jsonType.label: String
+  id: 1585d0b3-c8f4-425e-8450-7437a3c089be
+  isUpdated: false
+  name: zoneinfo
+  protocolMapper: oidc-usermodel-attribute-mapper
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    user.attribute: locale
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+    claim.name: locale
+    jsonType.label: String
+  id: 6c39d651-7410-4996-8b4c-9b1cfc8fec3a
+  isUpdated: false
+  name: locale
+  protocolMapper: oidc-usermodel-attribute-mapper
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    user.attribute: updatedAt
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+    claim.name: updated_at
+    jsonType.label: long
+  id: 36c9fca8-05e1-4ec4-a53c-adc4b43f5619
+  isUpdated: false
+  name: updated at
+  protocolMapper: oidc-usermodel-attribute-mapper
+realmId: demo
+scopeMappings: []

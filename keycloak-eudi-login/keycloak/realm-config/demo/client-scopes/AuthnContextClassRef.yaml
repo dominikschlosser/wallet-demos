@@ -1,0 +1,13 @@
+attributes: {}
+description: AuthnContextClassRef Level of Authentiation
+id: AuthnContextClassRef
+name: AuthnContextClassRef
+protocol: saml
+protocolMappers:
+- config: {}
+  id: 3a798e78-73b7-4ba7-8765-f83fa0629178
+  isUpdated: false
+  name: AuthnContextClassRef
+  protocolMapper: saml-authn-context-class-ref-mapper
+realmId: demo
+scopeMappings: []

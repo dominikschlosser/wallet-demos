@@ -1,0 +1,35 @@
+attributes:
+  consent.screen.text: ${phoneScopeConsentText}
+  include.in.token.scope: 'true'
+  display.on.consent.screen: 'true'
+description: 'OpenID Connect built-in scope: phone'
+id: phone
+name: phone
+protocol: openid-connect
+protocolMappers:
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    user.attribute: phoneNumber
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+    claim.name: phone_number
+    jsonType.label: String
+  id: 17170011-6854-4566-a25a-1b78df722d52
+  isUpdated: false
+  name: phone number
+  protocolMapper: oidc-usermodel-attribute-mapper
+- config:
+    introspection.token.claim: 'true'
+    userinfo.token.claim: 'true'
+    user.attribute: phoneNumberVerified
+    id.token.claim: 'true'
+    access.token.claim: 'true'
+    claim.name: phone_number_verified
+    jsonType.label: boolean
+  id: 6e4e2d79-6938-41f4-9842-1f5212490aa9
+  isUpdated: false
+  name: phone number verified
+  protocolMapper: oidc-usermodel-attribute-mapper
+realmId: demo
+scopeMappings: []

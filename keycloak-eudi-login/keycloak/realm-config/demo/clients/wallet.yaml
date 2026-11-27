@@ -1,0 +1,53 @@
+alwaysDisplayInConsole: false
+attributes:
+  oid4vci.enabled: 'true'
+  oid4vci.attester_trust_idps: wallet-provider-trust
+authenticationFlowBindingOverrides: {}
+baseUrl: null
+bearerOnly: false
+clientAuthenticatorType: client-secret
+clientId: wallet
+clientScopes:
+  web-origins: true
+  acr: true
+  address: false
+  phone: false
+  profile: true
+  roles: true
+  offline_access: false
+  microprofile-jwt: false
+  basic: true
+  email: true
+  custom-login: false
+consentRequired: false
+description: null
+directAccessGrantsEnabled: false
+enabled: true
+frontchannelLogout: false
+fullScopeAllowed: true
+id: wallet
+implicitFlowEnabled: false
+managementUrl: null
+multiValueAttributes:
+  oid4vci.enabled:
+  - 'true'
+  oid4vci.attester_trust_idps:
+  - wallet-provider-trust
+name: EUDI wallet
+nodeReRegistrationTimeout: -1
+notBefore: 0
+protocol: openid-connect
+protocolMappers: []
+publicClient: true
+realmId: demo
+redirectUris: []
+registrationToken: null
+rootUrl: null
+scope: []
+scopeMappings: []
+secret: null
+serviceAccountsEnabled: false
+standardFlowEnabled: false
+surrogateAuthRequired: false
+updated: false
+webOrigins: []

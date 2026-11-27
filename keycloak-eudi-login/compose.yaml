@@ -1,0 +1,127 @@
+# Keycloak wallet login demo. Start it with `docker compose up --build`, then open http://localhost:3000.
+#
+# All services share the network namespace of "net", so every URL is the same localhost URL for
+# the browser and for the containers: Keycloak fetches the wallet's trust lists from
+# http://localhost:8085, and the wallet fetches Keycloak's request objects from http://localhost:8080.
+name: keycloak-eudi-login
+
+services:
+  net:
+    image: alpine:3.22
+    command: ["sleep", "infinity"]
+    init: true
+    ports:
+      - "127.0.0.1:3000:3000" # demo app
+      - "127.0.0.1:8080:8080" # Keycloak
+      - "127.0.0.1:8085:8085" # eudi-dev wallet, registrar and trust lists
+      - "127.0.0.1:8086:8086" # eudi-dev issuer URL (https)
+      - "127.0.0.1:8090:8090" # BundID simulator
+
+  wallet:
+    image: ghcr.io/eudi-dev/eudi-dev:v3.11.1
+    network_mode: service:net
+    command: ["wallet", "serve", "--config", "/config"]
+    environment:
+      # The German PIDs come from wallet-config/credentials.yaml.
+      EUDI_DEV_PID: "false"
+      # The image approves every presentation and offer by default. The demo shows the consent dialog.
+      EUDI_DEV_AUTO_ACCEPT: "false"
+      # The wallet derives its keys from this seed. The certificates pinned in
+      # keycloak/realm-config/demo.yaml and keycloak/wallet-ca.pem depend on it.
+      EUDI_DEV_SEED: eudi-dev
+    volumes:
+      - ./wallet-config:/config:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8085/api/certificates/ca"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  cassandra:
+    image: cassandra:5.0
+    network_mode: service:net
+    stop_grace_period: 60s
+    environment:
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
+    volumes:
+      - cassandra:/var/lib/cassandra
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'describe keyspaces' >/dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+
+  bundid-simulator:
+    image: ghcr.io/ba-itsys/bundid-simulator:v1.1.6
+    network_mode: service:net
+    environment:
+      SERVER_PORT: "8090"
+
+  keycloak:
+    build: keycloak
+    network_mode: service:net
+    stop_grace_period: 30s
+    # The realms live in the filestore, users and sessions in Cassandra. No SQL database.
+    command:
+      - start-dev
+      - --cache=local
+      - --features=stateless,oid4vc-vci,oid4vc-vci-preauth-code
+      - --features-disabled=authorization,admin-fine-grained-authz,organization
+      - --spi-connections-jpa--legacy-enabled=false
+      - --spi-datastore--provider=file
+      - --spi-datastore--cassandra--areas=user,user-session,auth-session,login-failure,single-use-object,revoked-token
+      - --spi-map-storage--file--dir=/opt/keycloak/data/filestore
+      # pid_hash is an HMAC over these PID claims. Keep them in sync with the wallet mappers in
+      # keycloak/realm-config/demo.yaml and the relying party in wallet-config/relying-parties/keycloak.yaml.
+      - --spi-oid4vp-reference-credential-binding--pid--credential-types=urn:eudi:pid:de:1
+      - --spi-oid4vp-reference-credential-binding--pid--claims=family_name,given_name,place_of_birth.locality
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HEALTH_ENABLED: "true"
+      KC_SPI_CASSANDRA_CONNECTION_DEFAULT_CONTACT_POINTS: localhost
+      KC_SPI_CASSANDRA_CONNECTION_DEFAULT_PORT: "9042"
+      KC_SPI_CASSANDRA_CONNECTION_DEFAULT_LOCAL_DATACENTER: datacenter1
+      KC_SPI_CASSANDRA_CONNECTION_DEFAULT_KEYSPACE: keycloak
+      KC_SPI_CASSANDRA_CONNECTION_DEFAULT_REPLICATION_FACTOR: "1"
+      KC_SPI_CASSANDRA_CONNECTION_DEFAULT_USERNAME: cassandra
+      KC_SPI_CASSANDRA_CONNECTION_DEFAULT_PASSWORD: cassandra
+      # The BundID extension adds these to every SAML request to the BundID identity provider.
+      KC_SPI_SAML_AUTHENTICATION_PREPROCESSOR_BUNDID_PROTOCOL_ORGANIZATION_DISPLAY_NAME: Keycloak Wallet Login Demo
+      KC_SPI_SAML_AUTHENTICATION_PREPROCESSOR_BUNDID_PROTOCOL_ONLINE_SERVICE_ID: DEMO-4711
+      # The web wallet the credential offer page links to.
+      WALLET_URL: http://localhost:8085
+      # The wallet's issuer serves the status list of the PIDs over https, with a certificate of
+      # the wallet CA. The CA key comes from the wallet's seed, so this certificate stays valid.
+      KC_TRUSTSTORE_PATHS: /opt/keycloak/conf/wallet-ca.pem
+    volumes:
+      # Keycloak creates the master realm and the admin user on the first start. The demo realm
+      # comes from the files, read-only.
+      - filestore:/opt/keycloak/data/filestore
+      - ./keycloak/realm-config/demo.yaml:/opt/keycloak/data/filestore/demo.yaml:ro
+      - ./keycloak/realm-config/demo:/opt/keycloak/data/filestore/demo:ro
+      - ./keycloak/wallet-ca.pem:/opt/keycloak/conf/wallet-ca.pem:ro
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '\"UP\"' <&3"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+    depends_on:
+      cassandra:
+        condition: service_healthy
+      wallet:
+        condition: service_healthy
+
+  app:
+    image: nginx:1.29-alpine
+    network_mode: service:net
+    volumes:
+      - ./app:/usr/share/nginx/html:ro
+      - ./app/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  cassandra:
+  filestore:

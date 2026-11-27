@@ -1,0 +1,35 @@
+# A second German PID test identity, for a second account in the demo.
+# The claims follow the built-in german-pid-sdjwt template (German PID Rulebook 1.0.0).
+# Lena Fischer is a made-up test person.
+name: german-pid-lena
+description: German PID of the test person LENA FISCHER
+format: sdjwt
+vct: urn:eudi:pid:de:1
+category: pid
+claims:
+  address:
+    country: DE
+    locality: HAMBURG
+    postal_code: "20095"
+    region: HH
+    street_address: MÖNCKEBERGSTRAẞE 7
+  age_equal_or_over:
+    12: true
+    14: true
+    16: true
+    18: true
+    21: true
+    65: false
+  birthdate: 1991-03-04
+  family_name: FISCHER
+  given_name: LENA
+  issuing_authority: DE
+  issuing_country: DE
+  nationalities: [DE]
+  place_of_birth:
+    locality: HAMBURG
+  source_document_type: ID
+display:
+  name: German PID (Lena)
+  background_color: "#3d59a1"
+  text_color: "#ffffff"

@@ -1,0 +1,35 @@
+attributes:
+  vc.credential_configuration_id: custom-login
+  vc.credential_build_config.sd_jwt.visible_claims: id,iat,nbf,exp,jti,pid_hash,idp_link
+  vc.credential_contexts: custom-login
+  vc.credential_build_config.hash_algorithm: SHA-256
+  vc.supported_credential_types: custom-login
+  vc.format: dc+sd-jwt
+  vc.binding_required_proof_types: jwt
+  vc.key_attestations_required: 'true'
+  include.in.token.scope: 'true'
+  vc.display: '[{"name":"Keycloak demo login","locale":"en","background_color":"#1f3a5f","text_color":"#ffffff"}]'
+  vc.cryptographic_binding_methods_supported: jwk
+  vc.expiry_in_seconds: '31536000'
+  vc.verifiable_credential_type: urn:example:custom_login
+  vc.include_in_metadata: 'true'
+  vc.binding_required: 'true'
+  vc.credential_build_config.token_jws_type: dc+sd-jwt
+  vc.credential_signing_alg: ES256
+  vc.signing_key_id: Yv9co6a1ogsE0pACwXSudC8dAz5C9yCF7RoMK5r_XYM
+  vc.sd_jwt.number_of_decoys: '10'
+  vc.credential_identifier: custom-login
+description: null
+id: custom-login
+name: custom-login
+protocol: oid4vc
+protocolMappers:
+- config:
+    claim.name: idp_link
+    referenceBindingClaim: pid_hash
+  id: afb01c31-867f-4e02-ab82-be326ee8c603
+  isUpdated: false
+  name: idp_link and pid_hash
+  protocolMapper: oid4vp-bound-subject-mapper
+realmId: demo
+scopeMappings: []

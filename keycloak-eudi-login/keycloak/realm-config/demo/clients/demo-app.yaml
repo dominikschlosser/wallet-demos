@@ -1,0 +1,164 @@
+alwaysDisplayInConsole: false
+attributes:
+  post.logout.redirect.uris: http://localhost:3000/*
+  pkce.code.challenge.method: S256
+authenticationFlowBindingOverrides: {}
+baseUrl: null
+bearerOnly: false
+clientAuthenticatorType: client-secret
+clientId: demo-app
+clientScopes:
+  web-origins: true
+  acr: true
+  address: false
+  phone: false
+  profile: true
+  roles: true
+  offline_access: false
+  microprofile-jwt: false
+  basic: true
+  email: true
+consentRequired: false
+description: null
+directAccessGrantsEnabled: false
+enabled: true
+frontchannelLogout: false
+fullScopeAllowed: true
+id: demo-app
+implicitFlowEnabled: false
+managementUrl: null
+multiValueAttributes:
+  post.logout.redirect.uris:
+  - http://localhost:3000/*
+  pkce.code.challenge.method:
+  - S256
+name: Wallet login demo app
+nodeReRegistrationTimeout: -1
+notBefore: 0
+protocol: openid-connect
+protocolMappers:
+- config:
+    user.session.note: identity_provider
+    id.token.claim: 'true'
+    access.token.claim: 'false'
+    claim.name: login_method
+    jsonType.label: String
+    userinfo.token.claim: 'true'
+  id: d3435b22-e029-4183-9ac8-4be12683bd00
+  isUpdated: false
+  name: login_method
+  protocolMapper: oidc-usersessionmodel-note-mapper
+- config:
+    user.session.note: pid_given_name
+    id.token.claim: 'true'
+    access.token.claim: 'false'
+    claim.name: given_name_pid
+    jsonType.label: String
+    userinfo.token.claim: 'true'
+  id: 97d61dc6-0b71-49b5-a911-341635fa6525
+  isUpdated: false
+  name: given_name_pid
+  protocolMapper: oidc-usersessionmodel-note-mapper
+- config:
+    user.session.note: pid_family_name
+    id.token.claim: 'true'
+    access.token.claim: 'false'
+    claim.name: family_name_pid
+    jsonType.label: String
+    userinfo.token.claim: 'true'
+  id: dcbd22c0-bd66-4b96-b0ce-964ad0ee7985
+  isUpdated: false
+  name: family_name_pid
+  protocolMapper: oidc-usersessionmodel-note-mapper
+- config:
+    user.session.note: pid_birthplace
+    id.token.claim: 'true'
+    access.token.claim: 'false'
+    claim.name: birthplace_pid
+    jsonType.label: String
+    userinfo.token.claim: 'true'
+  id: 0ac4a5b1-83bf-4340-a0ac-04cdf3d7b608
+  isUpdated: false
+  name: birthplace_pid
+  protocolMapper: oidc-usersessionmodel-note-mapper
+- config:
+    user.session.note: idp_link
+    id.token.claim: 'true'
+    access.token.claim: 'false'
+    claim.name: idp_link
+    jsonType.label: String
+    userinfo.token.claim: 'true'
+  id: 01e20dc4-9b56-4218-9420-a774ce673229
+  isUpdated: false
+  name: idp_link
+  protocolMapper: oidc-usersessionmodel-note-mapper
+- config:
+    user.session.note: pid_hash
+    id.token.claim: 'true'
+    access.token.claim: 'false'
+    claim.name: pid_hash
+    jsonType.label: String
+    userinfo.token.claim: 'true'
+  id: 0d86626d-8511-4639-a649-39d4610fee7d
+  isUpdated: false
+  name: pid_hash
+  protocolMapper: oidc-usersessionmodel-note-mapper
+- config:
+    user.session.note: bundid_bpk2
+    id.token.claim: 'true'
+    access.token.claim: 'false'
+    claim.name: bundid_bpk2
+    jsonType.label: String
+    userinfo.token.claim: 'true'
+  id: 58d99738-5657-44e6-a8ee-8c9c02de48a8
+  isUpdated: false
+  name: bundid_bpk2
+  protocolMapper: oidc-usersessionmodel-note-mapper
+- config:
+    user.session.note: bundid_given_name
+    id.token.claim: 'true'
+    access.token.claim: 'false'
+    claim.name: given_name_bundid
+    jsonType.label: String
+    userinfo.token.claim: 'true'
+  id: 6b8cad1b-02fe-44a8-ac14-d39498e9d3e5
+  isUpdated: false
+  name: given_name_bundid
+  protocolMapper: oidc-usersessionmodel-note-mapper
+- config:
+    user.session.note: bundid_family_name
+    id.token.claim: 'true'
+    access.token.claim: 'false'
+    claim.name: family_name_bundid
+    jsonType.label: String
+    userinfo.token.claim: 'true'
+  id: e4255720-ec7c-4a82-bbab-f7c4c0c475a8
+  isUpdated: false
+  name: family_name_bundid
+  protocolMapper: oidc-usersessionmodel-note-mapper
+- config:
+    user.session.note: bundid_birthplace
+    id.token.claim: 'true'
+    access.token.claim: 'false'
+    claim.name: birthplace_bundid
+    jsonType.label: String
+    userinfo.token.claim: 'true'
+  id: cae17a20-f7b2-45aa-bedb-bfe889bd4343
+  isUpdated: false
+  name: birthplace_bundid
+  protocolMapper: oidc-usersessionmodel-note-mapper
+publicClient: true
+realmId: demo
+redirectUris:
+- http://localhost:3000/*
+registrationToken: null
+rootUrl: null
+scope: []
+scopeMappings: []
+secret: null
+serviceAccountsEnabled: false
+standardFlowEnabled: true
+surrogateAuthRequired: false
+updated: false
+webOrigins:
+- http://localhost:3000

@@ -1,0 +1,46 @@
+--- a/src/main/java/de/arbeitsagentur/opdt/keycloak/filestore/client/FileClientProvider.java
++++ b/src/main/java/de/arbeitsagentur/opdt/keycloak/filestore/client/FileClientProvider.java
+@@ -32,6 +32,7 @@
+ import org.jboss.logging.Logger;
+ import org.keycloak.models.*;
+ import org.keycloak.models.ClientModel.ClientUpdatedEvent;
++import org.keycloak.models.utils.KeycloakModelUtils;
+ 
+ public class FileClientProvider implements ClientProvider {
+ 
+@@ -258,15 +259,15 @@
+         FileClientEntity entity = FileClientStore.read(id, realm.getId());
+         if (entity == null) return;
+ 
+-        // Defaults to openid-connect
+-        String clientProtocol = client.getProtocol() == null ? "openid-connect" : client.getProtocol();
++        // OpenID Connect clients also accept OID4VC credential scopes, as in the JPA store
++        List<String> acceptedProtocols = KeycloakModelUtils.getAcceptedClientScopeProtocols(client);
+         LOG.tracef(
+                 "addClientScopes(%s, %s, %s, %b)%s", realm, client, clientScopes, defaultScope, getShortStackTrace());
+         Map<String, ClientScopeModel> existingClientScopes = getClientScopes(realm, client, true);
+         existingClientScopes.putAll(getClientScopes(realm, client, false));
+         clientScopes.stream()
+                 .filter(clientScope -> !existingClientScopes.containsKey(clientScope.getName()))
+-                .filter(clientScope -> Objects.equals(clientScope.getProtocol(), clientProtocol))
++                .filter(clientScope -> acceptedProtocols.contains(clientScope.getProtocol()))
+                 .forEach(clientScope -> entity.setClientScope(clientScope.getId(), defaultScope));
+     }
+ 
+@@ -295,13 +296,13 @@
+         FileClientEntity entity = FileClientStore.read(id, realm.getId());
+ 
+         if (entity == null) return null;
+-        // Defaults to openid-connect
+-        String clientProtocol = client.getProtocol() == null ? "openid-connect" : client.getProtocol();
++        // OpenID Connect clients also accept OID4VC credential scopes, as in the JPA store
++        List<String> acceptedProtocols = KeycloakModelUtils.getAcceptedClientScopeProtocols(client);
+         LOG.tracef("getClientScopes(%s, %s, %b)%s", realm, client, defaultScopes, getShortStackTrace());
+         return entity.getClientScopes(defaultScopes)
+                 .map(clientScopeId -> session.clientScopes().getClientScopeById(realm, clientScopeId))
+                 .filter(Objects::nonNull)
+-                .filter(clientScope -> Objects.equals(clientScope.getProtocol(), clientProtocol))
++                .filter(clientScope -> acceptedProtocols.contains(clientScope.getProtocol()))
+                 .collect(Collectors.toMap(ClientScopeModel::getName, Function.identity()));
+     }
+ 

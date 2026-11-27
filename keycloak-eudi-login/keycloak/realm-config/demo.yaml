@@ -1,0 +1,1503 @@
+accessCodeLifespan: 60
+accessCodeLifespanLogin: 1800
+accessCodeLifespanUserAction: 300
+accessTokenLifespan: 300
+accessTokenLifespanForImplicitFlow: 900
+accountTheme: null
+actionTokenGeneratedByAdminLifespan: 43200
+adminEventsDetailsEnabled: null
+adminEventsEnabled: null
+adminTheme: null
+allowUserManagedAccess: null
+attributes:
+  maxSecondaryAuthFailures: '0'
+  cibaBackchannelTokenDeliveryMode: poll
+  cibaAuthRequestedUserHint: login_hint
+  oauth2DevicePollingInterval: '5'
+  permanentLockout: 'false'
+  quickLoginCheckMilliSeconds: '1000'
+  maxFailureWaitSeconds: '900'
+  minimumQuickLoginWaitSeconds: '60'
+  cibaInterval: '5'
+  oauth2DeviceCodeLifespan: '600'
+  cibaExpiresIn: '120'
+  maxTemporaryLockouts: '0'
+  failureFactor: '30'
+  defaultSignatureAlgorithm: RS256
+  actionTokenGeneratedByUserLifespan: '300'
+  maxDeltaTimeSeconds: '43200'
+  parRequestUriLifespan: '60'
+  bruteForceProtected: 'false'
+  waitIncrementSeconds: '60'
+  bruteForceStrategy: MULTIPLE
+authenticationExecutions:
+- authenticator: auth-cookie
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: b95e1460-a55c-4227-b553-e3a38397851f
+  parentFlowId: 7165621f-7c10-47e5-bc63-11d5f56d9f74
+  priority: 10
+  requirement: ALTERNATIVE
+  updated: false
+- authenticator: auth-spnego
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: ea58ab86-28f0-41d5-a1e0-49cd987cf521
+  parentFlowId: 7165621f-7c10-47e5-bc63-11d5f56d9f74
+  priority: 20
+  requirement: DISABLED
+  updated: false
+- authenticator: identity-provider-redirector
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: a7eed7c9-95df-4ec3-b31c-8c68e9f9ca76
+  parentFlowId: 7165621f-7c10-47e5-bc63-11d5f56d9f74
+  priority: 25
+  requirement: ALTERNATIVE
+  updated: false
+- authenticator: null
+  authenticatorConfig: null
+  autheticatorFlow: true
+  flowId: d53edc75-98e2-40a4-94c3-562ad124548a
+  id: 6a5941a2-0753-4085-b4ee-a85d56a48379
+  parentFlowId: 7165621f-7c10-47e5-bc63-11d5f56d9f74
+  priority: 30
+  requirement: ALTERNATIVE
+  updated: false
+- authenticator: auth-username-password-form
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: cc59997f-7ed2-4abe-8d5c-add2b27d78e4
+  parentFlowId: d53edc75-98e2-40a4-94c3-562ad124548a
+  priority: 10
+  requirement: REQUIRED
+  updated: false
+- authenticator: null
+  authenticatorConfig: null
+  autheticatorFlow: true
+  flowId: 8083d17c-b249-44af-8c00-1d5dd87a02b9
+  id: 97868638-e32c-480f-8ea5-df7ee36957a1
+  parentFlowId: d53edc75-98e2-40a4-94c3-562ad124548a
+  priority: 20
+  requirement: CONDITIONAL
+  updated: false
+- authenticator: conditional-user-configured
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: cfa5adc6-9c96-4a9e-91eb-44dfbcc3887c
+  parentFlowId: 8083d17c-b249-44af-8c00-1d5dd87a02b9
+  priority: 10
+  requirement: REQUIRED
+  updated: false
+- authenticator: conditional-credential
+  authenticatorConfig: d1107181-fc4a-4a88-8cbf-8db1265c58cc
+  autheticatorFlow: false
+  flowId: null
+  id: c5b3935f-21f9-4ca0-a510-0b391d60d0d6
+  parentFlowId: 8083d17c-b249-44af-8c00-1d5dd87a02b9
+  priority: 20
+  requirement: REQUIRED
+  updated: false
+- authenticator: auth-otp-form
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 1af86c01-253f-40ca-bb86-d46495e169a3
+  parentFlowId: 8083d17c-b249-44af-8c00-1d5dd87a02b9
+  priority: 30
+  requirement: ALTERNATIVE
+  updated: false
+- authenticator: webauthn-authenticator
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 47d5c309-ce93-4625-aed4-a45e5e098b54
+  parentFlowId: 8083d17c-b249-44af-8c00-1d5dd87a02b9
+  priority: 40
+  requirement: DISABLED
+  updated: false
+- authenticator: auth-recovery-authn-code-form
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: cb60d2f2-203a-44bb-902d-0d83dfc7ed47
+  parentFlowId: 8083d17c-b249-44af-8c00-1d5dd87a02b9
+  priority: 50
+  requirement: DISABLED
+  updated: false
+- authenticator: direct-grant-validate-username
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: a1e5cedf-5d27-46bd-a9bf-c41f3902e1e2
+  parentFlowId: 4129a18a-341a-4467-b1a6-ad2d110801fa
+  priority: 10
+  requirement: REQUIRED
+  updated: false
+- authenticator: direct-grant-validate-password
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 8f7f1de8-fe67-414d-9b90-77ff6a8d9c4c
+  parentFlowId: 4129a18a-341a-4467-b1a6-ad2d110801fa
+  priority: 20
+  requirement: REQUIRED
+  updated: false
+- authenticator: null
+  authenticatorConfig: null
+  autheticatorFlow: true
+  flowId: 35d80cd9-519e-439f-921b-9f04680cacde
+  id: 4f432582-ad63-4e8f-b5d7-95f88c788469
+  parentFlowId: 4129a18a-341a-4467-b1a6-ad2d110801fa
+  priority: 30
+  requirement: CONDITIONAL
+  updated: false
+- authenticator: conditional-user-configured
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 3c6ef98d-3cc6-4240-9d9f-b7dbd9defaa3
+  parentFlowId: 35d80cd9-519e-439f-921b-9f04680cacde
+  priority: 10
+  requirement: REQUIRED
+  updated: false
+- authenticator: direct-grant-validate-otp
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: a563acd8-bbf6-4474-85c7-bc94e6851bb9
+  parentFlowId: 35d80cd9-519e-439f-921b-9f04680cacde
+  priority: 20
+  requirement: REQUIRED
+  updated: false
+- authenticator: registration-page-form
+  authenticatorConfig: null
+  autheticatorFlow: true
+  flowId: cf12535d-6fbb-49d0-999a-341cd5e5ed5d
+  id: 6be3f96a-29cb-4d29-8943-b11fbb6c6689
+  parentFlowId: f797ec9d-f120-4929-8e33-41e96fe5a36c
+  priority: 10
+  requirement: REQUIRED
+  updated: false
+- authenticator: registration-user-creation
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 15706dab-40cc-440f-84b0-b679f267841a
+  parentFlowId: cf12535d-6fbb-49d0-999a-341cd5e5ed5d
+  priority: 20
+  requirement: REQUIRED
+  updated: false
+- authenticator: registration-password-action
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 12d696d0-0085-41e8-b132-ae9eaae6d1c6
+  parentFlowId: cf12535d-6fbb-49d0-999a-341cd5e5ed5d
+  priority: 50
+  requirement: REQUIRED
+  updated: false
+- authenticator: registration-recaptcha-action
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 32b6af48-1f4f-4b27-be43-845b95a49b75
+  parentFlowId: cf12535d-6fbb-49d0-999a-341cd5e5ed5d
+  priority: 60
+  requirement: DISABLED
+  updated: false
+- authenticator: registration-terms-and-conditions
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: b4a7e437-7a6c-405c-91db-9dcfad0064d4
+  parentFlowId: cf12535d-6fbb-49d0-999a-341cd5e5ed5d
+  priority: 70
+  requirement: DISABLED
+  updated: false
+- authenticator: reset-credentials-choose-user
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: ad8c4975-7b6e-42c7-804e-c8b130c12994
+  parentFlowId: ca89bf08-3c49-47d3-8ab3-1efd68aca443
+  priority: 10
+  requirement: REQUIRED
+  updated: false
+- authenticator: reset-credential-email
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 1eee0e51-795d-4cee-95eb-f6dc3b495901
+  parentFlowId: ca89bf08-3c49-47d3-8ab3-1efd68aca443
+  priority: 20
+  requirement: REQUIRED
+  updated: false
+- authenticator: reset-password
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: d547e7cb-91a1-4865-a949-e38434d00c2b
+  parentFlowId: ca89bf08-3c49-47d3-8ab3-1efd68aca443
+  priority: 30
+  requirement: REQUIRED
+  updated: false
+- authenticator: null
+  authenticatorConfig: null
+  autheticatorFlow: true
+  flowId: 774b2e37-b63f-4183-8bd3-c325c69a791c
+  id: 0559897f-68a5-4e77-abb1-bacf396eab09
+  parentFlowId: ca89bf08-3c49-47d3-8ab3-1efd68aca443
+  priority: 40
+  requirement: CONDITIONAL
+  updated: false
+- authenticator: conditional-user-configured
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 5cbfd207-8769-456d-ade7-c4d7464c622a
+  parentFlowId: 774b2e37-b63f-4183-8bd3-c325c69a791c
+  priority: 10
+  requirement: REQUIRED
+  updated: false
+- authenticator: reset-otp
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: eb6688e5-ef47-4113-8ad9-12d3bbdd7a1c
+  parentFlowId: 774b2e37-b63f-4183-8bd3-c325c69a791c
+  priority: 20
+  requirement: REQUIRED
+  updated: false
+- authenticator: client-secret
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: e4f06752-b49c-41d8-9c45-a0a57f5aa869
+  parentFlowId: 1295d0c2-b98a-444a-84ae-a3a02e64a273
+  priority: 10
+  requirement: ALTERNATIVE
+  updated: false
+- authenticator: client-jwt
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: c7302259-93d5-4a34-8cdf-9eaff627dec4
+  parentFlowId: 1295d0c2-b98a-444a-84ae-a3a02e64a273
+  priority: 20
+  requirement: ALTERNATIVE
+  updated: false
+- authenticator: client-secret-jwt
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 5e482eb0-37bb-41ec-af67-a739fe714a03
+  parentFlowId: 1295d0c2-b98a-444a-84ae-a3a02e64a273
+  priority: 30
+  requirement: ALTERNATIVE
+  updated: false
+- authenticator: client-x509
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: fab613dc-0024-4eef-8c13-12e3e5463e93
+  parentFlowId: 1295d0c2-b98a-444a-84ae-a3a02e64a273
+  priority: 40
+  requirement: ALTERNATIVE
+  updated: false
+- authenticator: federated-jwt
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 0b67c86d-a7f5-4c6e-9065-a2461dcd72bd
+  parentFlowId: 1295d0c2-b98a-444a-84ae-a3a02e64a273
+  priority: 50
+  requirement: ALTERNATIVE
+  updated: false
+- authenticator: idp-review-profile
+  authenticatorConfig: edd38e40-5459-44bb-bd15-b582d78adee5
+  autheticatorFlow: false
+  flowId: null
+  id: 263654ac-16a3-4475-befe-4593d2de84d5
+  parentFlowId: 1f307fe0-a829-40d5-bef7-7b8df75792a2
+  priority: 10
+  requirement: REQUIRED
+  updated: false
+- authenticator: null
+  authenticatorConfig: null
+  autheticatorFlow: true
+  flowId: 7e2394c8-3da1-4484-ad0a-3819a900e71d
+  id: 6d58013d-613f-4f1f-8ea7-e2d098442a6f
+  parentFlowId: 1f307fe0-a829-40d5-bef7-7b8df75792a2
+  priority: 20
+  requirement: REQUIRED
+  updated: false
+- authenticator: idp-create-user-if-unique
+  authenticatorConfig: 640d7ed7-e326-406b-b3c7-403df9910136
+  autheticatorFlow: false
+  flowId: null
+  id: 7375501d-ba0e-4b10-98ca-1b43569831a3
+  parentFlowId: 7e2394c8-3da1-4484-ad0a-3819a900e71d
+  priority: 10
+  requirement: ALTERNATIVE
+  updated: false
+- authenticator: null
+  authenticatorConfig: null
+  autheticatorFlow: true
+  flowId: ea6b2e30-971a-4308-87d3-34e92039a175
+  id: 93ff2df0-eb64-42d3-9132-f52f3850372e
+  parentFlowId: 7e2394c8-3da1-4484-ad0a-3819a900e71d
+  priority: 20
+  requirement: ALTERNATIVE
+  updated: false
+- authenticator: idp-confirm-link
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: a892a316-2d61-4d01-a72e-802d4a8258b9
+  parentFlowId: ea6b2e30-971a-4308-87d3-34e92039a175
+  priority: 10
+  requirement: REQUIRED
+  updated: false
+- authenticator: null
+  authenticatorConfig: null
+  autheticatorFlow: true
+  flowId: fb623dff-a376-4e64-bf65-e47fb16a54d4
+  id: ec31a6a2-94ed-45c7-a69b-71ba1f6c8bbf
+  parentFlowId: ea6b2e30-971a-4308-87d3-34e92039a175
+  priority: 20
+  requirement: REQUIRED
+  updated: false
+- authenticator: idp-email-verification
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 344bc815-4755-4218-b46a-19ae35e41597
+  parentFlowId: fb623dff-a376-4e64-bf65-e47fb16a54d4
+  priority: 10
+  requirement: ALTERNATIVE
+  updated: false
+- authenticator: null
+  authenticatorConfig: null
+  autheticatorFlow: true
+  flowId: 4d96fb5e-9ede-4b40-9757-a0f6480d8e7c
+  id: d596c3ef-8300-4c4c-9a9a-99072e001e72
+  parentFlowId: fb623dff-a376-4e64-bf65-e47fb16a54d4
+  priority: 20
+  requirement: ALTERNATIVE
+  updated: false
+- authenticator: idp-username-password-form
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 5f0b6f31-482d-469e-95b8-11aa4e827f76
+  parentFlowId: 4d96fb5e-9ede-4b40-9757-a0f6480d8e7c
+  priority: 10
+  requirement: REQUIRED
+  updated: false
+- authenticator: null
+  authenticatorConfig: null
+  autheticatorFlow: true
+  flowId: 65409a63-9c16-48f2-8b52-e61607c3584b
+  id: 885c550b-479c-4e3d-a84c-dd04b7279dea
+  parentFlowId: 4d96fb5e-9ede-4b40-9757-a0f6480d8e7c
+  priority: 20
+  requirement: CONDITIONAL
+  updated: false
+- authenticator: conditional-user-configured
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 9f3d8414-b2f6-41fa-bb34-5d03d19b36b4
+  parentFlowId: 65409a63-9c16-48f2-8b52-e61607c3584b
+  priority: 10
+  requirement: REQUIRED
+  updated: false
+- authenticator: conditional-credential
+  authenticatorConfig: c0290d9e-dac4-406a-b73a-9937d991951c
+  autheticatorFlow: false
+  flowId: null
+  id: 3d55200e-a2f2-49ae-b2a4-e79c1096cd51
+  parentFlowId: 65409a63-9c16-48f2-8b52-e61607c3584b
+  priority: 20
+  requirement: REQUIRED
+  updated: false
+- authenticator: auth-otp-form
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: b7bc6772-4b58-4a95-9622-72671ee6a332
+  parentFlowId: 65409a63-9c16-48f2-8b52-e61607c3584b
+  priority: 30
+  requirement: ALTERNATIVE
+  updated: false
+- authenticator: webauthn-authenticator
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: a24552d7-4cdc-49be-871a-c1592c00f829
+  parentFlowId: 65409a63-9c16-48f2-8b52-e61607c3584b
+  priority: 40
+  requirement: DISABLED
+  updated: false
+- authenticator: auth-recovery-authn-code-form
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: de8dbae5-3cb0-409a-8a47-0368415810df
+  parentFlowId: 65409a63-9c16-48f2-8b52-e61607c3584b
+  priority: 50
+  requirement: DISABLED
+  updated: false
+- authenticator: http-basic-authenticator
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 1618a43d-0ae3-4fb0-8396-83414578b8c4
+  parentFlowId: cfce8349-bb00-41ea-9a46-6491dc22e8d8
+  priority: 10
+  requirement: REQUIRED
+  updated: false
+- authenticator: docker-http-basic-authenticator
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: f65ff1f5-d5ef-4473-acdb-56db55d56468
+  parentFlowId: 8b4330e8-e688-4da8-a808-70a4e9472689
+  priority: 10
+  requirement: REQUIRED
+  updated: false
+- authenticator: idp-username-password-form
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 6aa38d4e-a911-4494-84b4-8f22a42eab8e
+  parentFlowId: b995b508-cc70-4734-ac31-b6174955f2e6
+  priority: 0
+  requirement: REQUIRED
+  updated: false
+- authenticator: oid4vp-subject-binding
+  authenticatorConfig: 04293713-6b45-4766-b40a-0a280c719db4
+  autheticatorFlow: false
+  flowId: null
+  id: 9b070671-8da9-4072-938d-666fa2b5b5b7
+  parentFlowId: b995b508-cc70-4734-ac31-b6174955f2e6
+  priority: 1
+  requirement: REQUIRED
+  updated: false
+- authenticator: registration-page-form
+  authenticatorConfig: null
+  autheticatorFlow: true
+  flowId: fdf8a770-63b0-4c96-b304-1f67999c8bad
+  id: 4e352b27-b1b6-4131-84e5-8ab904f7daa9
+  parentFlowId: 7143bce8-94a7-4673-96c3-4f77a3e9e45b
+  priority: 0
+  requirement: REQUIRED
+  updated: false
+- authenticator: registration-user-creation
+  authenticatorConfig: null
+  autheticatorFlow: false
+  flowId: null
+  id: 42512f5c-1cc1-4911-ae0b-8432b49012c3
+  parentFlowId: fdf8a770-63b0-4c96-b304-1f67999c8bad
+  priority: 0
+  requirement: REQUIRED
+  updated: false
+- authenticator: oid4vp-presentation
+  authenticatorConfig: 95894b8e-0a06-4afd-8eed-99b4de04755a
+  autheticatorFlow: false
+  flowId: null
+  id: 1f1bdbc3-27f1-4305-ae67-7282df27b1c6
+  parentFlowId: 7143bce8-94a7-4673-96c3-4f77a3e9e45b
+  priority: 1
+  requirement: REQUIRED
+  updated: false
+- authenticator: deny-access-authenticator
+  authenticatorConfig: 115c7e6a-17dd-4d2c-bdf9-5f2806d29658
+  autheticatorFlow: false
+  flowId: null
+  id: 5c206893-97b1-4960-93e1-34b58e6be352
+  parentFlowId: b9394ea5-02f1-45d1-9467-81094c59b4d6
+  priority: 0
+  requirement: REQUIRED
+  updated: false
+authenticationFlows:
+- alias: browser
+  builtIn: true
+  description: Browser based authentication
+  id: 7165621f-7c10-47e5-bc63-11d5f56d9f74
+  providerId: basic-flow
+  topLevel: true
+  updated: false
+- alias: forms
+  builtIn: true
+  description: Username, password, otp and other auth forms.
+  id: d53edc75-98e2-40a4-94c3-562ad124548a
+  providerId: basic-flow
+  topLevel: false
+  updated: false
+- alias: Browser - Conditional 2FA
+  builtIn: true
+  description: Flow to determine if any 2FA is required for the authentication
+  id: 8083d17c-b249-44af-8c00-1d5dd87a02b9
+  providerId: basic-flow
+  topLevel: false
+  updated: false
+- alias: direct grant
+  builtIn: true
+  description: OpenID Connect Resource Owner Grant
+  id: 4129a18a-341a-4467-b1a6-ad2d110801fa
+  providerId: basic-flow
+  topLevel: true
+  updated: false
+- alias: Direct Grant - Conditional OTP
+  builtIn: true
+  description: Flow to determine if the OTP is required for the authentication
+  id: 35d80cd9-519e-439f-921b-9f04680cacde
+  providerId: basic-flow
+  topLevel: false
+  updated: false
+- alias: registration
+  builtIn: true
+  description: Registration flow
+  id: f797ec9d-f120-4929-8e33-41e96fe5a36c
+  providerId: basic-flow
+  topLevel: true
+  updated: false
+- alias: registration form
+  builtIn: true
+  description: Registration form
+  id: cf12535d-6fbb-49d0-999a-341cd5e5ed5d
+  providerId: form-flow
+  topLevel: false
+  updated: false
+- alias: reset credentials
+  builtIn: true
+  description: Reset credentials for a user if they forgot their password or something
+  id: ca89bf08-3c49-47d3-8ab3-1efd68aca443
+  providerId: basic-flow
+  topLevel: true
+  updated: false
+- alias: Reset - Conditional OTP
+  builtIn: true
+  description: Flow to determine if the OTP should be reset or not. Set to REQUIRED
+    to force.
+  id: 774b2e37-b63f-4183-8bd3-c325c69a791c
+  providerId: basic-flow
+  topLevel: false
+  updated: false
+- alias: clients
+  builtIn: true
+  description: Base authentication for clients
+  id: 1295d0c2-b98a-444a-84ae-a3a02e64a273
+  providerId: client-flow
+  topLevel: true
+  updated: false
+- alias: first broker login
+  builtIn: true
+  description: Actions taken after first broker login with identity provider account,
+    which is not yet linked to any Keycloak account
+  id: 1f307fe0-a829-40d5-bef7-7b8df75792a2
+  providerId: basic-flow
+  topLevel: true
+  updated: false
+- alias: User creation or linking
+  builtIn: true
+  description: Flow for the existing/non-existing user alternatives
+  id: 7e2394c8-3da1-4484-ad0a-3819a900e71d
+  providerId: basic-flow
+  topLevel: false
+  updated: false
+- alias: Handle Existing Account
+  builtIn: true
+  description: Handle what to do if there is existing account with same email/username
+    like authenticated identity provider
+  id: ea6b2e30-971a-4308-87d3-34e92039a175
+  providerId: basic-flow
+  topLevel: false
+  updated: false
+- alias: Account verification options
+  builtIn: true
+  description: Method with which to verify the existing account
+  id: fb623dff-a376-4e64-bf65-e47fb16a54d4
+  providerId: basic-flow
+  topLevel: false
+  updated: false
+- alias: Verify Existing Account by Re-authentication
+  builtIn: true
+  description: Reauthentication of existing account
+  id: 4d96fb5e-9ede-4b40-9757-a0f6480d8e7c
+  providerId: basic-flow
+  topLevel: false
+  updated: false
+- alias: First broker login - Conditional 2FA
+  builtIn: true
+  description: Flow to determine if any 2FA is required for the authentication
+  id: 65409a63-9c16-48f2-8b52-e61607c3584b
+  providerId: basic-flow
+  topLevel: false
+  updated: false
+- alias: saml ecp
+  builtIn: true
+  description: SAML ECP Profile Authentication Flow
+  id: cfce8349-bb00-41ea-9a46-6491dc22e8d8
+  providerId: basic-flow
+  topLevel: true
+  updated: false
+- alias: docker auth
+  builtIn: true
+  description: Used by Docker clients to authenticate against the IDP
+  id: 8b4330e8-e688-4da8-a808-70a4e9472689
+  providerId: basic-flow
+  topLevel: true
+  updated: false
+- alias: wallet first login
+  builtIn: false
+  description: ''
+  id: b995b508-cc70-4734-ac31-b6174955f2e6
+  providerId: basic-flow
+  topLevel: true
+  updated: false
+- alias: wallet registration
+  builtIn: false
+  description: ''
+  id: 7143bce8-94a7-4673-96c3-4f77a3e9e45b
+  providerId: basic-flow
+  topLevel: true
+  updated: false
+- alias: wallet registration form
+  builtIn: false
+  description: ''
+  id: fdf8a770-63b0-4c96-b304-1f67999c8bad
+  providerId: form-flow
+  topLevel: false
+  updated: false
+- alias: bundid link only
+  builtIn: false
+  description: ''
+  id: b9394ea5-02f1-45d1-9467-81094c59b4d6
+  providerId: basic-flow
+  topLevel: true
+  updated: false
+authenticatorConfigs:
+- alias: browser-conditional-credential
+  config:
+    credentials: webauthn-passwordless
+  id: d1107181-fc4a-4a88-8cbf-8db1265c58cc
+  updated: false
+- alias: review profile config
+  config:
+    update.profile.on.first.login: missing
+  id: edd38e40-5459-44bb-bd15-b582d78adee5
+  updated: false
+- alias: create unique user config
+  config:
+    require.password.update.after.registration: 'false'
+  id: 640d7ed7-e326-406b-b3c7-403df9910136
+  updated: false
+- alias: first-broker-login-conditional-credential
+  config:
+    credentials: webauthn-passwordless
+  id: c0290d9e-dac4-406a-b73a-9937d991951c
+  updated: false
+- alias: wallet-subject-binding
+  config:
+    credentialConfigurationId: custom-login
+    offerClientId: wallet
+  id: 04293713-6b45-4766-b40a-0a280c719db4
+  updated: false
+- alias: wallet-registration-presentation
+  config:
+    credentialConfigurationId: custom-login
+    identityProvider: wallet
+    offerClientId: wallet
+  id: 95894b8e-0a06-4afd-8eed-99b4de04755a
+  updated: false
+- alias: bundid-deny
+  config:
+    denyErrorMessage: Link BundID to your account first.
+  id: 115c7e6a-17dd-4d2c-bdf9-5f2806d29658
+  updated: false
+browserFlow: 7165621f-7c10-47e5-bc63-11d5f56d9f74
+browserSecurityHeaders:
+  contentSecurityPolicyReportOnly: ''
+  xContentTypeOptions: nosniff
+  referrerPolicy: no-referrer
+  xRobotsTag: none
+  xFrameOptions: SAMEORIGIN
+  contentSecurityPolicy: frame-src 'self'; frame-ancestors 'self'; object-src 'none';
+  strictTransportSecurity: max-age=31536000; includeSubDomains
+clientAuthenticationFlow: 1295d0c2-b98a-444a-84ae-a3a02e64a273
+clientInitialAccesses: []
+clientOfflineSessionIdleTimeout: null
+clientOfflineSessionMaxLifespan: null
+clientSessionIdleTimeout: null
+clientSessionMaxLifespan: null
+components:
+- config:
+    privateKey: MIIEowIBAAKCAQEAsKJ9itWkT4KH+LZPmHjl1ensFwS20SvK4iogmCuwb9tW4UAQZxZvNlfcUlbHpjhOGX6k2eTOhuDc5265EGzws1k8xUvVlY+pyGcsxm13NOUPtP4Th+1TKdNXI3/R1lALYb+saGZtAl0BJ3Qm4ZDgNnurm6RDdnyvLZbTd5dSrMM7oI2t214y+3tX9jgPqtmKc+u2oMx4z/JCkMMBUsOU1rO2RjGIjpPx1d3eCgu6dnTUzomMFxLFXbG3feD9vZCmpFrJtkCiVCRJpzjoR7W0MpduqVK0kEU/9c+DYV3YZBIy2YnwmWg88CFAg6bLJhj8aVU04/8RxlQ1exumFxoNiwIDAQABAoIBAAEdTVh6Z5p+0tfNYqwuGxkh7DTq+TJRqeqKZIFBSVAzXJV4P4I/AH2hyUiVtpXEZi3AAE9Fo83zDkHBj5ZccZpYFkuSYmsaqHIUwJIR774cMeCs97eUVkF9zV9yd4L4J1I7EN3pw4dPyemTUIl8zgVZ+2e0fh55w+swN+5ZvJJNeFsiUrdjIu/pWSfA1JYIB6jSwQwsMHjDosRXv+FSdhdb5X/vU9IC/KhNOzFVx3E4VYu11R0XDSJB+XAoVaDu5S0JsZ94559DwvCyEK/gA/CN186blPkKZOP95q5oFYvpPCMas2+Qqn23EieiLjK/j/iJgIffrZ7jt7yFcJdG90ECgYEA4ewWrM6DdLhucQOuAlbVlSIz1HLAcQ1Gy8gDRoxYAMUJA7unp4OxssN6nm1GnJmnykFv47xkcdjB6v5QKIvqDgeAha/Uwj0sQ7iA9bYnxcvfGxgyeH5tK08EkpDu7mM2o09XTEQv+qK1pVzEEJVtgAEkrLAGQe5M9iCz15x4/sECgYEAyCaUMdRMJe6s5kP14DgVfBDECTqXjJZWUVdxRlbFF7154CZZvYsoaP4GshsVvPkb0ASptWdFP9N/ABymUwQhuwO0ZpeVm0Od0QaM/g8bgvGIvcYgzcsJ9hOTHTMEJb/8pypWNzSnWoVpNc03pn0BtykOv7CXnaeHUwQ9o1EdK0sCgYBTQSROBEBvR/PzE88RL5y/u33sIWmHf8QCHrAOVHOtvO6IgKPU2HQok17heRWXagxqPVkVTHybc6xqg9NYTc8v4lXbbiNyfQaN4jUr1zeq7WlHW9BllPl4B0OBG4XhNZCR+BAMm+gubb2QtbHPBrH2hPVV6fw0WbPk08JSh2gTQQKBgQCHVqbgptgy0hgxwASTb/j/ImscfnUZiFKnwAQFdwjgy6uMqQIHjABwNk0aw/vIA34OBAkpc8I8rWt0DOteuS2BwriKordz/J3LSK2v4VFOErrO8Bkgbsm2jnfsx6FnUVGrS5Ju0/jR2eJRkgmuV1sAmg+yCNwMq8pylSyEsYWSzwKBgF19eaPG00E0Ry9yj7VkLRj+bL6o1rzVA9wSU1jlZ7XUO0cWmhWi/A8lVvy+JfkL2a2JizXd0RYg2QWmQOXGrjzpei5BR7zbtwKakMWpV5pI2RWaV1t7/+5xvsfyIsL8Rr1h5JfHTBQQjyjewxxQuIir8qf3/EGebu5Xyp8uadPm
+    keyUse: SIG
+    certificate: MIIClzCCAX8CBgGiHU7dDzANBgkqhkiG9w0BAQsFADAPMQ0wCwYDVQQDDARkZW1vMB4XDTI2MTEyNzEzNTg1N1oXDTM2MTEyNzE0MDAzN1owDzENMAsGA1UEAwwEZGVtbzCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALCifYrVpE+Ch/i2T5h45dXp7BcEttEryuIqIJgrsG/bVuFAEGcWbzZX3FJWx6Y4Thl+pNnkzobg3OduuRBs8LNZPMVL1ZWPqchnLMZtdzTlD7T+E4ftUynTVyN/0dZQC2G/rGhmbQJdASd0JuGQ4DZ7q5ukQ3Z8ry2W03eXUqzDO6CNrdteMvt7V/Y4D6rZinPrtqDMeM/yQpDDAVLDlNaztkYxiI6T8dXd3goLunZ01M6JjBcSxV2xt33g/b2QpqRaybZAolQkSac46Ee1tDKXbqlStJBFP/XPg2Fd2GQSMtmJ8JloPPAhQIOmyyYY/GlVNOP/EcZUNXsbphcaDYsCAwEAATANBgkqhkiG9w0BAQsFAAOCAQEALeLyTiinggs90R0u97x47JdlvWXC6k6FjBka2hu5Ojx4KCkco6f55vLa42sFxadlTZ97gsK9AXSp6ViWbgOcOx/95zN8uRVCSFkAjklZVmIn2C/a82nI3aFjRUk5ev4PllaPd0XBFMdAuCyfvLOpMlAK3fxvo9DABZzXuAdX71PgoHN1nv389dOtGUaDkHTq9mUa4xSy511e3iQ64Wyctc6/XtR2KejuuriJhj5wjMgrKHHP8uW4rkQjBdKYRMLWY0njnvbnKH4y7DlVH3uRNoSBETVCiLVlTldQf43dIo4GHbsZ0X4N6WNeq8NgkTd/M/LOI+FxWOLRbEB4KV3M8g==
+    priority: '100'
+  id: b875f909-44a3-4683-acdd-8904d87492e0
+  name: rsa-generated
+  parentId: demo
+  providerId: rsa-generated
+  providerType: org.keycloak.keys.KeyProvider
+  subType: null
+  updated: false
+- config:
+    privateKey: MIIEogIBAAKCAQEA5CAvLZaWEzpeVwkV9+xYG6ogYGrjj4zgb9oJHkxPT9mtzT98XcxFPZnSiwPd8AYyjCfYDLkQCQFocHvzKFc2DLztVl9CNyv6wG/bkrDOh8rfprl+269QK76n9iZcrYs/338BG//2jd5cTHoGgxBKSUqruUcbS3H7GxMtKpfJCAY3Z/D980taBeDiKJcQmpXihoDr3OXhxlnCo7d9ddIi8humBPiUhsGh6XDKG8Sin+0AUBaJiaeDbUqC0+omXdsaagVpSg5VZ/NhPSmucLdH2iLIc6qoIj5zYVdoJq1OW3yJgsw8TPn8+cTIJoOySRO1bLqaj6dededp9BhigZPRoQIDAQABAoIBABWocJI1b74XlolQ1YMaLytBNZ2xyDUCvPQhkSgNOqJsGjIYSuhk0lYM2o5UKaf2Dqp7xek/UKRqO84iFm3ICdufvDCtDo5KYJ4QgJomqxT9T8p2ZfLZbBUbHrsh3T6kr8W6OxK7dF73s2+XTjL3QvY+XptSgubgxWRGp80ZZ/6Y2o0rDfJZD6SP9moo2jGFz4dkXIL97DqK892Q/KEExu0IIooRQ4e3EKRJBpWcxW0yUrkWP36a1x3Yz1EYqOqTAsbQl8nCCz3m7o4szqrF9s1LOvHZy1J4KeV6D4v8g41SqAiopujdPeXkrh0PCngeDeefy/jAOPHN/cc269iH+LkCgYEA/ZKgsGpp5fzCgNVFyz9UQ9QnzCf+7lnFBP+CB+0+ZD3ZmscGVwo23PQF6CD/NC0M+BvoBBKF8UQ7IvDTR1loHdWlZS5NXIdWpo77GvoByMuCz3QKNiSu3HZQDSE+3YVbCDLc34PccRM8c2tVkmi8hUfOdCTQYX3StxXpTiPmdU8CgYEA5k8zC2YyGLXw6qkClqRpKFDsQoqWgTA2/0lTu7m6VzFgGM+wA635GpDKy6cxROTv/9WspVu3GdN7nlkXnHo1DMwxVWUphRl3bwL3KT8OTaHWhSyGpALZOQqhHGXJ9vlCcnI4nfpmbEFF7Htw9lrt25CRfA6rJA4YgEsF5D/lbg8CgYAfKoFzjXC8osdpPE1awMrjl1TY4+WSeBgeGCVsQf2UJoHzYxjlY80AdUGwmTWkvRDGAfAPaBNsZv15uu3M7DE+0X6FpB5ADCZbTGGSnD3R5ymJw/JpWzLex+/o3Tgz0+svY8j/894JS9r3OK8I0rSxEPVQEyJFiUh31kqZnxH5QwKBgB3C/FCryyuAT3qzjn8TDffExVMv/5UAOwswWZ63uInN+qIaLJ+9GqTBM0Ov/mDtyMnhvea8fGPc/WuQDcoNzM8zj+h+IyhtCw8QbgopeNq1YDhjcZ6+M334jqtRyBCfU2PguMpJcnTo1nVh2k4rn/Mwsmw6pQkKvUXO7Br72tUnAoGAAqdKxbQT7E46yiUpRvM+sKafm637ynWyHsHfdtOjxIx3SQ9zpqTf8sMY1mbs3e2Ij8olw0z54Elrp7hYPz5vsLNPssxqxzmFGtbxJfnpCaA3qmOWbxsdSbs0733c4RWaHIgSuX9AqlWz4U+WPVv03/WeaEmSfruO7+/uWyQo0YQ=
+    keyUse: ENC
+    certificate: MIIClzCCAX8CBgGiHU7diDANBgkqhkiG9w0BAQsFADAPMQ0wCwYDVQQDDARkZW1vMB4XDTI2MTEyNzEzNTg1N1oXDTM2MTEyNzE0MDAzN1owDzENMAsGA1UEAwwEZGVtbzCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAOQgLy2WlhM6XlcJFffsWBuqIGBq44+M4G/aCR5MT0/Zrc0/fF3MRT2Z0osD3fAGMown2Ay5EAkBaHB78yhXNgy87VZfQjcr+sBv25KwzofK36a5ftuvUCu+p/YmXK2LP99/ARv/9o3eXEx6BoMQSklKq7lHG0tx+xsTLSqXyQgGN2fw/fNLWgXg4iiXEJqV4oaA69zl4cZZwqO3fXXSIvIbpgT4lIbBoelwyhvEop/tAFAWiYmng21KgtPqJl3bGmoFaUoOVWfzYT0prnC3R9oiyHOqqCI+c2FXaCatTlt8iYLMPEz5/PnEyCaDskkTtWy6mo+nXnXnafQYYoGT0aECAwEAATANBgkqhkiG9w0BAQsFAAOCAQEAHXr7+yA3ghlKvofWkTyfxJInPUlHstCZ7sE1vOsaIHBh94xjOR+L+Ee0hq7euToNx7E0lIdXn2ms3NtfhBGkmzi84uDFVj/HkbfQX1NAy2duSlzd+ZN1DpLVUnTHojNRDNXQ6dsnVqPAWokEKzK8XCBIG2rUEw6K/xUqqlT/AWO+cHdLht+Af0mLgNXplcZOcvdaYwSexWFgdEtUpF5VLTF+kRg+A2+xOtw0yH8WiouBLwi57IdyAohukoKgRngd2Vrvm5f2RnJPzh3wr9GgTCd7NFLaWPNZRHevbw3wtwi0v15QaDPgtgX6KYE71WRYxVluXv65tux07sC7HiRW0Q==
+    priority: '100'
+    algorithm: RSA-OAEP
+  id: f1630570-936e-4a1e-9293-b9353e515526
+  name: rsa-enc-generated
+  parentId: demo
+  providerId: rsa-enc-generated
+  providerType: org.keycloak.keys.KeyProvider
+  subType: null
+  updated: false
+- config:
+    kid: f02ce2fb-43c4-4d65-b30b-8580ea5ca72e
+    secret: FZWKNNb9mLIOlXk4dITLk4r9OTWF2W7r8NZrG8ZZEQokZt_BAC3izS30zwUtrU5P5eqmsJEELhAEsjenvw4C1h7c6vkFXNYyI-1MhjNCZON5Ng86p5fEkl3AlLR8O0SordBEgTB2PcMsxZiulVHXNBVH14tr-U0d4VsQ6MtZUO8
+    priority: '100'
+    algorithm: HS512
+  id: b59d2c75-534b-4cf7-8261-720b9428dd66
+  name: hmac-generated-hs512
+  parentId: demo
+  providerId: hmac-generated
+  providerType: org.keycloak.keys.KeyProvider
+  subType: null
+  updated: false
+- config:
+    kid: 108bd4b2-d625-4359-a832-9caa6a0f3f6e
+    secret: XJ8JjDFygAmm9F5JVqhb4Lv74yAKe0yZJU2Ihg9VlLM
+    priority: '100'
+  id: d7767b34-e87c-43ca-8d73-43543ca6be99
+  name: aes-generated
+  parentId: demo
+  providerId: aes-generated
+  providerType: org.keycloak.keys.KeyProvider
+  subType: null
+  updated: false
+- config:
+    host-sending-registration-request-must-match: 'true'
+    trusted-hosts: null
+    client-uris-must-match: 'true'
+  id: 669c5585-f093-47e3-aeb9-9fb6bd8eda0c
+  name: Trusted Hosts
+  parentId: demo
+  providerId: trusted-hosts
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: anonymous
+  updated: false
+- config: {}
+  id: 9d5b8e52-ead4-45ac-80ca-8939021b44b1
+  name: Consent Required
+  parentId: demo
+  providerId: consent-required
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: anonymous
+  updated: false
+- config: {}
+  id: f7e5893d-99cc-4263-8594-2bb3f1d6a137
+  name: Full Scope Disabled
+  parentId: demo
+  providerId: scope
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: anonymous
+  updated: false
+- config:
+    max-clients: '200'
+  id: d5eca569-c262-4db7-bbbe-d4920dbd46e6
+  name: Max Clients Limit
+  parentId: demo
+  providerId: max-clients
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: anonymous
+  updated: false
+- config: {}
+  id: 67335a29-cefe-4d58-ad3e-0dd3ea4122e8
+  name: Default Roles Disabled
+  parentId: demo
+  providerId: default-roles
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: anonymous
+  updated: false
+- config:
+    allowed-protocol-mapper-types: saml-user-attribute-mapper
+  id: fe0660f1-1d7d-4b57-a067-cd01122414ac
+  name: Allowed Protocol Mapper Types
+  parentId: demo
+  providerId: allowed-protocol-mappers
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: anonymous
+  updated: false
+- config:
+    allow-default-scopes: 'true'
+    allowed-client-scopes: null
+  id: e1539604-77ad-4d5f-9191-1aecc0c77c3d
+  name: Allowed Client Scopes
+  parentId: demo
+  providerId: allowed-client-templates
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: anonymous
+  updated: false
+- config:
+    web-origins: null
+  id: 5bea03f7-cf46-4b0d-9576-3dd44dfa7056
+  name: Allowed Registration Web Origins
+  parentId: demo
+  providerId: registration-web-origins
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: anonymous
+  updated: false
+- config: {}
+  id: b44956c7-361e-4e9a-82c3-aea138f526cf
+  name: Full Scope Disabled
+  parentId: demo
+  providerId: scope
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: authenticated
+  updated: false
+- config: {}
+  id: 15ff0c82-251e-456b-b1a8-696bd4d2a4d8
+  name: Default Roles Disabled
+  parentId: demo
+  providerId: default-roles
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: authenticated
+  updated: false
+- config:
+    allowed-protocol-mapper-types: saml-user-attribute-mapper
+  id: 61105a03-57b1-4185-b476-e199695ef613
+  name: Allowed Protocol Mapper Types
+  parentId: demo
+  providerId: allowed-protocol-mappers
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: authenticated
+  updated: false
+- config:
+    allow-default-scopes: 'true'
+    allowed-client-scopes: null
+  id: 7888d021-d9a8-4dbf-b8e2-cf9bd0fc0a82
+  name: Allowed Client Scopes
+  parentId: demo
+  providerId: allowed-client-templates
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: authenticated
+  updated: false
+- config:
+    web-origins: null
+  id: 0c77a0a9-67b9-49f2-8916-2c04aa75c882
+  name: Allowed Registration Web Origins
+  parentId: demo
+  providerId: registration-web-origins
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: authenticated
+  updated: false
+- config:
+    ecdsaPublicKey: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE5rH9wba+oX3YVrOhVWnBWAAhc0YnnepTxik8f2mGMGvsg0nUK3nA6kd+ON69B5JqfVRmjBUQlzFvDEwRn5y4mg==
+    keyUse: SIG
+    ecdsaEllipticCurveKey: P-256
+    ecdsaPrivateKey: MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgOFgfAcebYCbplkCZX+cCQ1FrAUaBOy5tgoIY2iK6JaihRANCAATmsf3Btr6hfdhWs6FVacFYACFzRied6lPGKTx/aYYwa+yDSdQrecDqR3443r0Hkmp9VGaMFRCXMW8MTBGfnLia
+    certificate: MIICIzCCAcmgAwIBAgIUC81c9JIOIpNrtK2Z3ih6qwvE5nAwCgYIKoZIzj0EAwIwZTELMAkGA1UEBhMCREUxIzAhBgNVBAoMGktleWNsb2FrIFdhbGxldCBMb2dpbiBEZW1vMTEwLwYDVQQDDChLZXljbG9hayBXYWxsZXQgTG9naW4gRGVtbyBDcmVkZW50aWFsIENBMB4XDTI2MTEyNzEyMjQ0MloXDTI5MDMwMTEyMjQ0MlowRjELMAkGA1UEBhMCREUxIzAhBgNVBAoMGktleWNsb2FrIFdhbGxldCBMb2dpbiBEZW1vMRIwEAYDVQQDDAlsb2NhbGhvc3QwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATmsf3Btr6hfdhWs6FVacFYACFzRied6lPGKTx/aYYwa+yDSdQrecDqR3443r0Hkmp9VGaMFRCXMW8MTBGfnLiao3YwdDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAUBgNVHREEDTALgglsb2NhbGhvc3QwHQYDVR0OBBYEFNK+Zcd66h8lmkPAOgjKgoTrFsTRMB8GA1UdIwQYMBaAFAagbMgCTFkC6mQlBTPOLkp82T5gMAoGCCqGSM49BAMCA0gAMEUCICy4ifOHRJHwJEQTGateHHQoFQE7mV1Jn29MTUC7rcz7AiEAvkfHwP4x3QKw1yfe3HuGDYkUi4AHt1BEfT7MiySnk7U=
+    active: 'true'
+    priority: '100'
+    enabled: 'true'
+    algorithm: ES256
+  id: 35c40dc2-6b25-4947-b62d-a785998a4665
+  name: login-credential-signing-key
+  parentId: demo
+  providerId: ecdsa-generated
+  providerType: org.keycloak.keys.KeyProvider
+  subType: null
+  updated: false
+- config:
+    kid: eddf5d9a-6201-4bb5-9bc4-f20591acbde3
+    secret: XXe5y7BReATKPEg7jesjkjxTqiqyC2a5970VaWw4uus
+    priority: '-100'
+  id: 5195d062-c531-4931-b294-0bb8a34735e5
+  name: fallback-OID4VP-REFERENCE-BINDING
+  parentId: demo
+  providerId: oid4vp-reference-binding-generated
+  providerType: org.keycloak.keys.KeyProvider
+  subType: null
+  updated: false
+defaultClientScopeIds:
+- role_list
+- AuthnContextClassRef
+- profile
+- email
+- roles
+- web-origins
+- acr
+- basic
+defaultGroupIds: []
+defaultLocale: null
+defaultRoleId: default-roles-demo
+directGrantFlow: 4129a18a-341a-4467-b1a6-ad2d110801fa
+displayName: Wallet Login Demo
+displayNameHtml: null
+dockerAuthenticationFlow: 8b4330e8-e688-4da8-a808-70a4e9472689
+duplicateEmailsAllowed: null
+editUsernameAllowed: false
+emailTheme: null
+enabled: true
+enabledEventTypes: []
+eventsEnabled: null
+eventsExpiration: null
+eventsListeners:
+- jboss-logging
+firstBrokerLoginFlow: 1f307fe0-a829-40d5-bef7-7b8df75792a2
+hasClientInitialAccess: false
+id: demo
+identityProviderMappers:
+- config:
+    credential.type: urn:eudi:pid:de:1
+    syncMode: FORCE
+    credential.id: pid
+    claim: given_name
+    attribute: pid_given_name
+  id: cd66a63e-920e-4977-bd81-bfb95ad56b46
+  identityProviderAlias: wallet
+  identityProviderMapper: oid4vp-sd-jwt-user-session-attribute-idp-mapper
+  name: pid given_name
+  updated: false
+- config:
+    credential.type: urn:eudi:pid:de:1
+    syncMode: FORCE
+    credential.id: pid
+    claim: family_name
+    attribute: pid_family_name
+  id: 30556e5d-2a5e-40c0-b37d-23966f1be1ed
+  identityProviderAlias: wallet
+  identityProviderMapper: oid4vp-sd-jwt-user-session-attribute-idp-mapper
+  name: pid family_name
+  updated: false
+- config:
+    credential.type: urn:eudi:pid:de:1
+    syncMode: FORCE
+    credential.id: pid
+    claim: place_of_birth.locality
+    attribute: pid_birthplace
+  id: 62abdb5d-6e8e-42a7-8750-961ed461ebf4
+  identityProviderAlias: wallet
+  identityProviderMapper: oid4vp-sd-jwt-user-session-attribute-idp-mapper
+  name: pid place_of_birth.locality
+  updated: false
+- config:
+    credential.type: urn:example:custom_login
+    syncMode: FORCE
+    credential.id: custom_login
+    claim: idp_link
+    attribute: idp_link
+  id: 58eb1a40-818a-4ca3-9b82-1579ab60637c
+  identityProviderAlias: wallet
+  identityProviderMapper: oid4vp-sd-jwt-user-session-attribute-idp-mapper
+  name: custom_login idp_link
+  updated: false
+- config:
+    credential.type: urn:example:custom_login
+    syncMode: FORCE
+    credential.id: custom_login
+    claim: pid_hash
+    attribute: pid_hash
+  id: 98c08e02-b518-4eef-9094-91e65d9a63fd
+  identityProviderAlias: wallet
+  identityProviderMapper: oid4vp-sd-jwt-user-session-attribute-idp-mapper
+  name: custom_login pid_hash
+  updated: false
+- config:
+    attribute.required: 'true'
+    session.attribute: bpk2
+    attribute.oid: urn:oid:1.3.6.1.4.1.25484.494450.3
+    syncMode: FORCE
+    attribute.friendly.name: bPK2
+    attribute.name: urn:oid:1.3.6.1.4.1.25484.494450.3
+    session.attribute.prefix: bundid_
+  id: 45b40eba-fd02-4fa0-93dc-2cb2b68213fd
+  identityProviderAlias: bundid
+  identityProviderMapper: saml-bundid-session-attribute-idp-mapper
+  name: bPK2
+  updated: false
+- config:
+    attribute.required: 'false'
+    session.attribute: family_name
+    attribute.oid: urn:oid:2.5.4.4
+    syncMode: FORCE
+    attribute.friendly.name: surname
+    attribute.name: urn:oid:2.5.4.4
+    session.attribute.prefix: bundid_
+  id: e850bc87-508a-43a1-bbc0-19a1fcdefa4d
+  identityProviderAlias: bundid
+  identityProviderMapper: saml-bundid-session-attribute-idp-mapper
+  name: surname
+  updated: false
+- config:
+    attribute.required: 'false'
+    session.attribute: given_name
+    attribute.oid: urn:oid:2.5.4.42
+    syncMode: FORCE
+    attribute.friendly.name: givenName
+    attribute.name: urn:oid:2.5.4.42
+    session.attribute.prefix: bundid_
+  id: 6c6085a8-c6f7-4b3f-bec6-9540d605a2df
+  identityProviderAlias: bundid
+  identityProviderMapper: saml-bundid-session-attribute-idp-mapper
+  name: givenName
+  updated: false
+- config:
+    attribute.required: 'false'
+    session.attribute: birthplace
+    attribute.oid: urn:oid:1.3.6.1.5.5.7.9.2
+    syncMode: FORCE
+    attribute.friendly.name: placeOfBirth
+    attribute.name: urn:oid:1.3.6.1.5.5.7.9.2
+    session.attribute.prefix: bundid_
+  id: 524dfadc-db9f-44d4-be7e-965d4676f446
+  identityProviderAlias: bundid
+  identityProviderMapper: saml-bundid-session-attribute-idp-mapper
+  name: placeOfBirth
+  updated: false
+identityProviders:
+- addReadTokenRoleOnCreate: false
+  alias: pid-trust
+  authenticateByDefault: false
+  config:
+    trustListLoTEType: http://uri.etsi.org/19602/LoTEType/EUPIDProvidersList
+    trustListSigningCertPem: |-
+      -----BEGIN CERTIFICATE-----
+      MIIDgjCCAyigAwIBAgIRAKPgcgJFlAGpwpOIRUrAXt0wCgYIKoZIzj0EAwIwRTEL
+      MAkGA1UEBhMCTkwxGTAXBgNVBAoTEEVVREkgRGV2IFRlc3QgQ0ExGzAZBgNVBAMT
+      EkVVREkgRGV2IFdhbGxldCBDQTAeFw0yNjExMjcxMjQ3MDRaFw0yNzExMjcxMzQ3
+      MDRaMG0xCzAJBgNVBAYTAkVVMRgwFgYDVQQKEw9FVURJIERldiBXYWxsZXQxJDAi
+      BgNVBAMTG0VVREkgRGV2IFRlc3QgTGlzdCBPcGVyYXRvcjEeMBwGA1UEYRMVTlRS
+      RVUtRVVURVNULjAwMDAwMDAwMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9Mkc
+      aTxoSLh7fuIl/8Ay1N5b6RCJn5R8GNBvDvkUJen1N4JTLWrCrpl9ZfeU/o+oVLY+
+      GpqgWU5tVXtDNjwSEKOCAc8wggHLMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQU
+      McnF/NLJcCAFTw2W+BgMWHm8meswHwYDVR0jBBgwFoAUrlWtvMzy4Grdm8bVp2Km
+      CMkg+qEwSgYIKwYBBQUHAQEEPjA8MDoGCCsGAQUFBzAChi5odHRwczovL2xvY2Fs
+      aG9zdDo4MDg2L2FwaS9jZXJ0aWZpY2F0ZXMvY2EuZGVyMCwGA1UdEQQlMCOCCWxv
+      Y2FsaG9zdIYWaHR0cHM6Ly9sb2NhbGhvc3Q6ODA4NjBUBgNVHR8ETTBLMCOgIaAf
+      hh1odHRwOi8vbG9jYWxob3N0OjgwODUvYXBpL2NybDAkoCKgIIYeaHR0cHM6Ly9s
+      b2NhbGhvc3Q6ODA4Ni9hcGkvY3JsMC8GA1UdEgQoMCaGJGh0dHBzOi8vZ2l0aHVi
+      LmNvbS9ldWRpLWRldi9ldWRpLWRldjB4BgNVHSAEcTBvMG0GE2nagOjix+PqqpW8
+      hYSOk8iSiWgwVjBUBggrBgEFBQcCARZIaHR0cHM6Ly9naXRodWIuY29tL2V1ZGkt
+      ZGV2L2V1ZGktZGV2L2Jsb2IvbWFpbi9kb2NzL3Rlc3QtY2VydGlmaWNhdGVzLm1k
+      MAoGCCqGSM49BAMCA0gAMEUCIGS+5m+J2H5hoo8WO76Vz6q7HMFvWc6vom9BHJOc
+      6GbZAiEAnrjYWXpQy4U6YAOF2sKdwQm5wisOJ9YMaugK1MYfYpE=
+      -----END CERTIFICATE-----
+    trustListUrl: http://localhost:8085/api/trustlists/pid
+    servedCredentialTypes: urn:eudi:pid:de:1
+  displayName: null
+  enabled: true
+  firstBrokerLoginFlowId: null
+  hideOnLogin: true
+  id: 61834a44-4f63-4b78-a94c-0434107845b3
+  linkOnly: false
+  organizationId: null
+  postBrokerLoginFlowId: null
+  providerId: etsi-trust-list
+  storeToken: false
+  trustEmail: false
+  updated: false
+- addReadTokenRoleOnCreate: null
+  alias: login-credential-trust
+  authenticateByDefault: null
+  config:
+    trustedCertificates: |
+      -----BEGIN CERTIFICATE-----
+      MIICMjCCAdigAwIBAgIUCMQRU3HhzDGG8aNcMx6442fQWWwwCgYIKoZIzj0EAwIw
+      ZTELMAkGA1UEBhMCREUxIzAhBgNVBAoMGktleWNsb2FrIFdhbGxldCBMb2dpbiBE
+      ZW1vMTEwLwYDVQQDDChLZXljbG9hayBXYWxsZXQgTG9naW4gRGVtbyBDcmVkZW50
+      aWFsIENBMB4XDTI2MTEyNzEyMjQ0MloXDTM2MTEyNDEyMjQ0MlowZTELMAkGA1UE
+      BhMCREUxIzAhBgNVBAoMGktleWNsb2FrIFdhbGxldCBMb2dpbiBEZW1vMTEwLwYD
+      VQQDDChLZXljbG9hayBXYWxsZXQgTG9naW4gRGVtbyBDcmVkZW50aWFsIENBMFkw
+      EwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAExSIEtGPAeWsRfT5mTOcabfXWTAwOmUhw
+      8euSc+cabSqzq0++WJeWk3Aqc9o4zYY37HN0vdXXk7ywN2qSHh8KlqNmMGQwHQYD
+      VR0OBBYEFAagbMgCTFkC6mQlBTPOLkp82T5gMB8GA1UdIwQYMBaAFAagbMgCTFkC
+      6mQlBTPOLkp82T5gMBIGA1UdEwEB/wQIMAYBAf8CAQAwDgYDVR0PAQH/BAQDAgEG
+      MAoGCCqGSM49BAMCA0gAMEUCIQD1jhb53TtBITfvxbAgfHbW2F7EMvJztOGK1QqF
+      0QDZFwIgUUVb5Dp5Svcdy0B6hPBCDFgb+1AdL80x8SpRFHrelIo=
+      -----END CERTIFICATE-----
+    servedCredentialTypes: urn:example:custom_login
+  displayName: null
+  enabled: true
+  firstBrokerLoginFlowId: null
+  hideOnLogin: true
+  id: 8de64301-791d-466a-9cfa-a33003a13a4f
+  linkOnly: null
+  organizationId: null
+  postBrokerLoginFlowId: null
+  providerId: etsi-trust-list
+  storeToken: null
+  trustEmail: null
+  updated: false
+- addReadTokenRoleOnCreate: false
+  alias: wallet-provider-trust
+  authenticateByDefault: false
+  config:
+    trustListLoTEType: http://uri.etsi.org/19602/LoTEType/EUWalletProvidersList
+    trustListSigningCertPem: |-
+      -----BEGIN CERTIFICATE-----
+      MIIDgjCCAyigAwIBAgIRAKPgcgJFlAGpwpOIRUrAXt0wCgYIKoZIzj0EAwIwRTEL
+      MAkGA1UEBhMCTkwxGTAXBgNVBAoTEEVVREkgRGV2IFRlc3QgQ0ExGzAZBgNVBAMT
+      EkVVREkgRGV2IFdhbGxldCBDQTAeFw0yNjExMjcxMjQ3MDRaFw0yNzExMjcxMzQ3
+      MDRaMG0xCzAJBgNVBAYTAkVVMRgwFgYDVQQKEw9FVURJIERldiBXYWxsZXQxJDAi
+      BgNVBAMTG0VVREkgRGV2IFRlc3QgTGlzdCBPcGVyYXRvcjEeMBwGA1UEYRMVTlRS
+      RVUtRVVURVNULjAwMDAwMDAwMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9Mkc
+      aTxoSLh7fuIl/8Ay1N5b6RCJn5R8GNBvDvkUJen1N4JTLWrCrpl9ZfeU/o+oVLY+
+      GpqgWU5tVXtDNjwSEKOCAc8wggHLMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQU
+      McnF/NLJcCAFTw2W+BgMWHm8meswHwYDVR0jBBgwFoAUrlWtvMzy4Grdm8bVp2Km
+      CMkg+qEwSgYIKwYBBQUHAQEEPjA8MDoGCCsGAQUFBzAChi5odHRwczovL2xvY2Fs
+      aG9zdDo4MDg2L2FwaS9jZXJ0aWZpY2F0ZXMvY2EuZGVyMCwGA1UdEQQlMCOCCWxv
+      Y2FsaG9zdIYWaHR0cHM6Ly9sb2NhbGhvc3Q6ODA4NjBUBgNVHR8ETTBLMCOgIaAf
+      hh1odHRwOi8vbG9jYWxob3N0OjgwODUvYXBpL2NybDAkoCKgIIYeaHR0cHM6Ly9s
+      b2NhbGhvc3Q6ODA4Ni9hcGkvY3JsMC8GA1UdEgQoMCaGJGh0dHBzOi8vZ2l0aHVi
+      LmNvbS9ldWRpLWRldi9ldWRpLWRldjB4BgNVHSAEcTBvMG0GE2nagOjix+PqqpW8
+      hYSOk8iSiWgwVjBUBggrBgEFBQcCARZIaHR0cHM6Ly9naXRodWIuY29tL2V1ZGkt
+      ZGV2L2V1ZGktZGV2L2Jsb2IvbWFpbi9kb2NzL3Rlc3QtY2VydGlmaWNhdGVzLm1k
+      MAoGCCqGSM49BAMCA0gAMEUCIGS+5m+J2H5hoo8WO76Vz6q7HMFvWc6vom9BHJOc
+      6GbZAiEAnrjYWXpQy4U6YAOF2sKdwQm5wisOJ9YMaugK1MYfYpE=
+      -----END CERTIFICATE-----
+    trustListUrl: http://localhost:8085/api/trustlists/wallet-provider
+  displayName: null
+  enabled: true
+  firstBrokerLoginFlowId: null
+  hideOnLogin: true
+  id: c1b291d7-4036-4658-9573-9151d8269d10
+  linkOnly: false
+  organizationId: null
+  postBrokerLoginFlowId: null
+  providerId: etsi-trust-list
+  storeToken: false
+  trustEmail: false
+  updated: false
+- addReadTokenRoleOnCreate: false
+  alias: wallet
+  authenticateByDefault: false
+  config:
+    responseMode: direct_post.jwt
+    sameDeviceEnabled: 'true'
+    clientId: not-used
+    allowMissingSubjectCredential: 'true'
+    referenceBindingClaim: pid_hash
+    credentialSets: '[{"options": [["pid", "custom_login"], ["pid"]]}]'
+    crossDeviceEnabled: 'true'
+    principalAttributes: custom_login:idp_link
+    verifierInfo: '[{"format":"registration_cert","data":"ZXlKaGJHY2lPaUpGVXpJMU5pSXNJbWxoZENJNk1UYzVOVGM0T0RBM05Dd2lkSGx3SWpvaWNtTXRkM0p3SzJwM2RDSXNJbmcxWXlJNld5Sk5TVWxFUzNwRFEwRjBTMmRCZDBsQ1FXZEpVVTR6VWtoa2JYRTNhM293VjNaYUsyNUVkRTVsY0dwQlMwSm5aM0ZvYTJwUFVGRlJSRUZxUWs1TlVYTjNRMUZaUkZaUlVVZEZkMHBQVkVSRldrMUNZMGRCTVZWRlEyaE5VVkpXVmtWVFUwSkZXbGhaWjFaSFZucGtRMEpFVVZSRmFrMURSVWRCTVZWRlFYaE5ZVkpXVmtWVFUwSkZXbGhaWjFaSFZucGtRMEpUV2xka2NHTXpVbmxaV0VsblVUQkZkMGhvWTA1TmFsbDRUVlJKTTAxVVNUQk9ha2w0VjJoalRrMXFZM2hOVkVrelRWUk5NRTVxU1hoWGFrSjNUVkZ6ZDBOUldVUldVVkZIUlhkS1QxUkVSV1pOUWpCSFFURlZSVU5vVFZkU1ZsWkZVMU5DUlZwWVdXZFdSMVo2WkVOQ1VXTnRPVEpoVjFKc1kycEZaMDFDTkVkQk1WVkZRWGhOV0ZKV1ZrVlRVMEpGV2xoWloxWkhWbnBrUTBKVFdsZGtjR016VW5sWldFbDRTR3BCWTBKblRsWkNSMFZVUmxVMVZWVnJOVTFNVlRWTlZrVldWRlpETkhkTlJFRjNUVVJCZDAxRVFscE5RazFIUW5seFIxTk5ORGxCWjBWSFEwTnhSMU5OTkRsQmQwVklRVEJKUVVKRWIyeFFWVnBGYldSYU1tWTFjelptVWpOalNHWXhjR3RMZGtsUWIzQXdaREpCZVdwbFZUSmtWV1paU25WM2JWaDRTMUJYT0cwMU9YSlVZMGhCY20xelUzbFhTbVJxYkhVelZHbHNZVU5hY0RoSlZFUnNjV3BuWjBaMlRVbEpRbUY2UVU5Q1owNVdTRkU0UWtGbU9FVkNRVTFEUWpSQmQwaFJXVVJXVWpCUFFrSlpSVVpGV0VjMVJrZFZRVlkzUWxwc1VFUjRVRWs0Wm1jMVJsVktkMVJOUWpoSFFURlZaRWwzVVZsTlFtRkJSa2wzTWxVeWVEQm5iVVZRTlZWSE1UZDBPWFo2VkZSRGQwOVpNMDFITkVkQk1WVmtTSGRTYmsxSFZYZE5TMEYxYjBONVIwdHRhREJrU0VFMlRIazVjMkl5VG1oaVIyaDJZek5STms5RVFUUk9VemxvWTBkcmRsa3pTbk5NTTBwc1dqSnNlbVJJU21oamFURnFXVlJCZUc5REsyZE1XVmx5WVVoU01HTklUVFpNZVRsellqSk9hR0pIYUhaak0xRTJUMFJCTkU1cE9XaGpSMnQyV1ROS2Mwd3pTbXhhTW14NlpFaEthR05wTVdwWlZFRjJRbWRPVmtoU1NVVkxSRUZ0YUdsU2IyUklVbmRqZW05MlRESmtjR1JIYURGWmFUVnFZakl3ZGxwWVZtdGhVekZyV2xoWmRscFlWbXRoVXpGcldsaFpkMlZCV1VSV1VqQm5Ra2hGZDJKNlFuUkNhRTV3TW05RWJ6UnpabW8yY1hGV2RrbFhSV3B3VUVscmIyeHZUVVpaZDFaQldVbExkMWxDUWxGVlNFRm5SVmRUUjJnd1pFaENlazlwT0haYU1td3dZVWhXYVV4dFRuWmlVemxzWkZkU2NFeFhVbXhrYVRsc1pGZFNjRXhYVW14a2FUbHBZa2M1YVV3eU1XaGhWelIyV2tjNWFtTjVPVEJhV0U0d1RGZE9iR051VW5CYWJXeHFXVmhTYkdONU5YUmFSRUZMUW1kbmNXaHJhazlRVVZGRVFXZE9TRUZFUWtWQmFVRmhhbXRwU1c1d1oxcHlOemN4TlZCaFdsbDBhbE5DVkdkclYxbHhVRFZuTWtkbFFXSmxjMjlTZUN0blNXZG1SM0J3YzFwNmFHRldXVlJLVGxGVldXczBkV3RwTmpKSk1USndVMnQwYlVoTmVUbFRSazgyTDBKdlBTSmRMQ0o0TlhRalV6STFOaUk2SWtsTldVRlVUMVZTYUc0d1ZUTmtlRkJ4TW1jMVZ6Y3ljekJvYTNkdlpEUldOMlJuTTFOdmNYUlhZVWtpZlEuZXlKalpYSjBhV1pwWTJGMFpWOXdiMnhwWTNraU9pSm9kSFJ3Y3pvdkwyZHBkR2gxWWk1amIyMHZaWFZrYVMxa1pYWXZaWFZrYVMxa1pYWXZZbXh2WWk5dFlXbHVMMlJ2WTNNdmRHVnpkQzFqWlhKMGFXWnBZMkYwWlhNdWJXUWlMQ0pqYjNWdWRISjVJam9pUkVVaUxDSmpjbVZrWlc1MGFXRnNjeUk2VzNzaVkyeGhhVzBpT2x0N0luQmhkR2dpT2xzaVptRnRhV3g1WDI1aGJXVWlYWDBzZXlKd1lYUm9JanBiSW1kcGRtVnVYMjVoYldVaVhYMHNleUp3WVhSb0lqcGJJbkJzWVdObFgyOW1YMkpwY25Sb0lpd2liRzlqWVd4cGRIa2lYWDFkTENKbWIzSnRZWFFpT2lKa1l5dHpaQzFxZDNRaUxDSnRaWFJoSWpwN0luWmpkRjkyWVd4MVpYTWlPbHNpZFhKdU9tVjFaR2s2Y0dsa09tUmxPakVpWFgxOUxIc2lZMnhoYVcwaU9sdDdJbkJoZEdnaU9sc2ljR2xrWDJoaGMyZ2lYWDBzZXlKd1lYUm9JanBiSW1sa2NGOXNhVzVySWwxOVhTd2labTl5YldGMElqb2laR01yYzJRdGFuZDBJaXdpYldWMFlTSTZleUoyWTNSZmRtRnNkV1Z6SWpwYkluVnlianBsZUdGdGNHeGxPbU4xYzNSdmJWOXNiMmRwYmlKZGZYMWRMQ0psYm5ScGRHeGxiV1Z1ZEhNaU9sc2lhSFIwY0hNNkx5OTFjbWt1WlhSemFTNXZjbWN2TVRrME56VXZSVzUwYVhSc1pXMWxiblF2VG05dVgxRmZSVUZCWDFCeWIzWnBaR1Z5SWl3aWFIUjBjSE02THk5MWNta3VaWFJ6YVM1dmNtY3ZNVGswTnpVdlJXNTBhWFJzWlcxbGJuUXZVMlZ5ZG1salpWOVFjbTkyYVdSbGNpSmRMQ0psZUhBaU9qRTRNamN6TWpBME56UXNJbWxoZENJNk1UYzVOVGM0T0RBM05Dd2lhVzUwWlc1a1pXUmZkWE5sWDJsa0lqb2lkMkZzYkdWMExXeHZaMmx1SWl3aWFuUnBJam9pTnpoaU9ETmhNelV0TjJGbE9TMDBaV1EwTFRoak5qY3RNMlEzT0RReE16RTVOV1F6SWl3aWJtRnRaU0k2SWt0bGVXTnNiMkZySUZkaGJHeGxkQ0JNYjJkcGJpQkVaVzF2SWl3aWNHOXNhV041WDJsa0lqcGJJakF1TkM0d0xqRTVORGMxTGpNdU1TSmRMQ0p3Y21sMllXTjVYM0J2YkdsamVTSTZJbWgwZEhCek9pOHZiRzlqWVd4b2IzTjBPamd3T0RZdmNISnBkbUZqZVMxd2IyeHBZM2tpTENKd2RYSndiM05sSWpwYmV5SnNZVzVuSWpvaVpXNGlMQ0oyWVd4MVpTSTZJbE5wWjI0Z2FXNGdkRzhnZEdobElFdGxlV05zYjJGcklHUmxiVzhpZlYwc0luSmxaMmx6ZEhKNVgzVnlhU0k2SW1oMGRIQnpPaTh2Ykc5allXeG9iM04wT2pnd09EWXZZWEJwTDNKbFoybHpkSEpoY2k5M2NuQXZSRVZVUlZOVUxqUkNORE0wTkRSRU5FWTBRelJHTkRjaUxDSnpaWEoyYVdObFNXUmxiblJwWm1sbGNpSTZJbXRsZVdOc2IyRnJMV3h2WjJsdUlpd2ljM0oyWDJSbGMyTnlhWEIwYVc5dUlqcGJXM3NpYkdGdVp5STZJbVZ1SWl3aWRtRnNkV1VpT2lKTFpYbGpiRzloYXlCWFlXeHNaWFFnVEc5bmFXNGdSR1Z0YnlKOVhWMHNJbk4wWVhSMWN5STZleUp6ZEdGMGRYTmZiR2x6ZENJNmV5SnBaSGdpT2pReU5ERTNMQ0oxY21raU9pSm9kSFJ3Y3pvdkwyeHZZMkZzYUc5emREbzRNRGcyTDJGd2FTOXlaV2RwYzNSeVlYSXZjM1JoZEhWekxXeHBjM1FpZlgwc0luTjFZaUk2SWs1VVVrUkZMVVJGVkVWVFZDNDBRalF6TkRRMFJEUkdORU0wUmpRM0lpd2ljM1ZpWDJ4dUlqb2lTMlY1WTJ4dllXc2dWMkZzYkdWMElFeHZaMmx1SUVSbGJXOGlMQ0p6ZFhCbGNuWnBjMjl5ZVY5aGRYUm9iM0pwZEhraU9uc2lZMjkxYm5SeWVTSTZJa1JGSWl3aVpXMWhhV3dpT2lKa2NHRkFaWFZrYVMxMFpYTjBMbVJsZGlJc0ltNWhiV1VpT2lKVVpYTjBJRk4xY0dWeWRtbHpiM0o1SUVGMWRHaHZjbWwwZVNJc0luVnlhU0k2SW1oMGRIQnpPaTh2Ykc5allXeG9iM04wT2pnd09EWXZjM1Z3WlhKMmFYTnZjbmt0WVhWMGFHOXlhWFI1SW4wc0luTjFjSEJ2Y25SZmRYSnBJam9pYUhSMGNITTZMeTlzYjJOaGJHaHZjM1E2T0RBNE5pOXpkWEJ3YjNKMEluMC5YZG1XUi12ZXV4RnBsT09zT0xLT3ZWQWFwWkIyeDNHRmgtN2xETGxnZm1tOFFCVnpGVlNDOUNQUE1GOUp5VUs0YnRKV1JmWFJlREtZSld3QnlmTmNrZw"}]'
+    clientIdScheme: x509_hash
+    syncMode: IMPORT
+    clientSecret: not-used
+    walletScheme: http://localhost:8085/authorize
+    trustMaterialIdps: pid-trust,login-credential-trust
+    x509CertificatePem: |-
+      -----BEGIN CERTIFICATE-----
+      MIIEBjCCA6ygAwIBAgIRAOwlgApXBXWlTS3k7og5sTUwCgYIKoZIzj0EAwIwWDEL
+      MAkGA1UEBhMCTkwxGTAXBgNVBAoTEEVVREkgRGV2IFRlc3QgQ0ExLjAsBgNVBAMT
+      JUVVREkgRGV2IFRlc3QgUmVseWluZyBQYXJ0eSBBY2Nlc3MgQ0EwHhcNMjYxMTI3
+      MTEyNzE5WhcNMjcxMTI3MTIyNzE5WjCBmDELMAkGA1UEBhMCREUxIzAhBgNVBAoT
+      GktleWNsb2FrIFdhbGxldCBMb2dpbiBEZW1vMRcwFQYDVQQLEw5rZXljbG9hay1s
+      b2dpbjEjMCEGA1UEAxMaS2V5Y2xvYWsgV2FsbGV0IExvZ2luIERlbW8xJjAkBgNV
+      BGETHU5UUkRFLURFVEVTVC40QjQzNDQ0RDRGNEM0RjQ3MFkwEwYHKoZIzj0CAQYI
+      KoZIzj0DAQcDQgAEmcaDbV8LJq2J/a0/yRXueCCHUgnobI02/RR3OAbriP1fjW+u
+      w3vHB+Avpaym2PxZna71dimGROfhsh2AuIMaTKOCAhQwggIQMA4GA1UdDwEB/wQE
+      AwIHgDAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBSAwtQDGoBzqI1E+B16VdioW5FM
+      rDAfBgNVHSMEGDAWgBRlqXyIuxSikZjTzr2qqHo9olGyQTBfBggrBgEFBQcBAQRT
+      MFEwTwYIKwYBBQUHMAKGQ2h0dHBzOi8vbG9jYWxob3N0OjgwODYvYXBpL2NlcnRp
+      ZmljYXRlcy9yZWx5aW5nLXBhcnR5LWFjY2Vzcy1jYS5kZXIwKQYDVR0RBCIwIIYe
+      aHR0cHM6Ly9sb2NhbGhvc3Q6ODA4Ni9zdXBwb3J0MIGEBgNVHR8EfTB7MDugOaA3
+      hjVodHRwOi8vbG9jYWxob3N0OjgwODUvYXBpL2NybC9yZWx5aW5nLXBhcnR5LWFj
+      Y2Vzcy1jYTA8oDqgOIY2aHR0cHM6Ly9sb2NhbGhvc3Q6ODA4Ni9hcGkvY3JsL3Jl
+      bHlpbmctcGFydHktYWNjZXNzLWNhMC8GA1UdEgQoMCaGJGh0dHBzOi8vZ2l0aHVi
+      LmNvbS9ldWRpLWRldi9ldWRpLWRldjBsBgNVHSAEZTBjMGEGBwQAi+xGAQIwVjBU
+      BggrBgEFBQcCARZIaHR0cHM6Ly9naXRodWIuY29tL2V1ZGktZGV2L2V1ZGktZGV2
+      L2Jsb2IvbWFpbi9kb2NzL3Rlc3QtY2VydGlmaWNhdGVzLm1kMAoGCCqGSM49BAMC
+      A0gAMEUCID2QBocSAcPsiCwCdFepoun/r6jtt8L7TabMc+5v9U5pAiEAo7sY9wuz
+      13653rvLdBjvdJPf2HSdvF6NMtHtfOLnUDc=
+      -----END CERTIFICATE-----
+
+      -----BEGIN PRIVATE KEY-----
+      MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgY24TtoF963eWX2N1
+      dqmQoApbOGsd9OMaxHV9tx+VWduhRANCAASZxoNtXwsmrYn9rT/JFe54IIdSCehs
+      jTb9FHc4BuuI/V+Nb67De8cH4C+lrKbY/FmdrvV2KYZE5+GyHYC4gxpM
+      -----END PRIVATE KEY-----
+  displayName: EUDI Wallet
+  enabled: true
+  firstBrokerLoginFlowId: b995b508-cc70-4734-ac31-b6174955f2e6
+  hideOnLogin: null
+  id: ad08aa46-7523-464c-9f54-7c13216ec09d
+  linkOnly: false
+  organizationId: null
+  postBrokerLoginFlowId: null
+  providerId: oid4vp
+  storeToken: false
+  trustEmail: false
+  updated: false
+- addReadTokenRoleOnCreate: null
+  alias: bundid
+  authenticateByDefault: null
+  config:
+    validateSignature: 'false'
+    wantAssertionsSigned: 'false'
+    postBindingResponse: 'true'
+    nameIDPolicyFormat: urn:oasis:names:tc:SAML:2.0:nameid-format:transient
+    principalAttribute: urn:oid:1.3.6.1.4.1.25484.494450.3
+    postBindingAuthnRequest: 'true'
+    syncMode: IMPORT
+    singleSignOnServiceUrl: http://localhost:8090/saml
+    wantAuthnRequestsSigned: 'false'
+    principalType: ATTRIBUTE
+  displayName: BundID
+  enabled: true
+  firstBrokerLoginFlowId: b9394ea5-02f1-45d1-9467-81094c59b4d6
+  hideOnLogin: true
+  id: 07c9d1cf-b512-4e2f-8cff-10438dbb76c6
+  linkOnly: null
+  organizationId: null
+  postBrokerLoginFlowId: null
+  providerId: saml
+  storeToken: false
+  trustEmail: false
+  updated: false
+internationalizationEnabled: null
+localizationTexts: {}
+loginTheme: wallet-demo
+loginWithEmailAllowed: true
+masterAdminClient: demo-realm
+name: demo
+notBefore: null
+offlineSessionIdleTimeout: 2592000
+offlineSessionMaxLifespan: 5184000
+offlineSessionMaxLifespanEnabled: false
+optionalClientScopeIds:
+- offline_access
+- address
+- phone
+- microprofile-jwt
+otpPolicy:
+  otpPolicyAlgorithm: HmacSHA1
+  otpPolicyDigits: 6
+  otpPolicyInitialCounter: 0
+  otpPolicyLookAheadWindow: 1
+  otpPolicyPeriod: 30
+  otpPolicyType: totp
+  updated: false
+passwordPolicy: null
+refreshTokenMaxReuse: 0
+registrationAllowed: true
+registrationEmailAsUsername: false
+registrationFlow: 7143bce8-94a7-4673-96c3-4f77a3e9e45b
+rememberMe: null
+requiredActionProviders:
+- alias: VERIFY_EMAIL
+  config: {}
+  defaultAction: false
+  enabled: true
+  id: 5d3dc3b8-1fcd-4854-84e0-85c35fd8bdb8
+  name: Verify Email
+  priority: 50
+  providerId: VERIFY_EMAIL
+  updated: false
+- alias: UPDATE_PROFILE
+  config: {}
+  defaultAction: false
+  enabled: true
+  id: 334b12b9-0718-4992-8410-69731a3bc599
+  name: Update Profile
+  priority: 40
+  providerId: UPDATE_PROFILE
+  updated: false
+- alias: CONFIGURE_TOTP
+  config: {}
+  defaultAction: false
+  enabled: true
+  id: 7d9e0cef-21c6-4f4c-ad69-a2c49557f3b5
+  name: Configure OTP
+  priority: 54
+  providerId: CONFIGURE_TOTP
+  updated: false
+- alias: UPDATE_PASSWORD
+  config: {}
+  defaultAction: false
+  enabled: true
+  id: 214b5b2b-bc49-44a6-af0b-903b3207eb74
+  name: Update Password
+  priority: 57
+  providerId: UPDATE_PASSWORD
+  updated: false
+- alias: TERMS_AND_CONDITIONS
+  config: {}
+  defaultAction: false
+  enabled: false
+  id: 15e52eca-a7b6-4bd6-8067-6618bb41c322
+  name: Terms and Conditions
+  priority: 20
+  providerId: TERMS_AND_CONDITIONS
+  updated: false
+- alias: delete_account
+  config: {}
+  defaultAction: false
+  enabled: false
+  id: 4b285a19-895a-4fb6-ac5f-0910addcbc5e
+  name: Delete Account
+  priority: 60
+  providerId: delete_account
+  updated: false
+- alias: delete_credential
+  config: {}
+  defaultAction: false
+  enabled: true
+  id: 1d559555-b3ea-44d3-b554-229e106a0101
+  name: Delete Credential
+  priority: 110
+  providerId: delete_credential
+  updated: false
+- alias: update_user_locale
+  config: {}
+  defaultAction: false
+  enabled: true
+  id: bf12e4d7-7fb1-4ade-8465-ea7350eaa2de
+  name: Update User Locale
+  priority: 1000
+  providerId: update_user_locale
+  updated: false
+- alias: UPDATE_EMAIL
+  config: {}
+  defaultAction: false
+  enabled: false
+  id: c52bd941-3b77-4332-9d51-913d918f2ad9
+  name: Update Email
+  priority: 70
+  providerId: UPDATE_EMAIL
+  updated: false
+- alias: CONFIGURE_RECOVERY_AUTHN_CODES
+  config: {}
+  defaultAction: false
+  enabled: true
+  id: e3e72523-c787-4be0-bdad-3ca3ad61af27
+  name: Recovery Authentication Codes
+  priority: 130
+  providerId: CONFIGURE_RECOVERY_AUTHN_CODES
+  updated: false
+- alias: webauthn-register
+  config: {}
+  defaultAction: false
+  enabled: true
+  id: 2397473e-219d-44b7-8d69-1123da6681b3
+  name: Webauthn Register
+  priority: 80
+  providerId: webauthn-register
+  updated: false
+- alias: webauthn-register-passwordless
+  config: {}
+  defaultAction: false
+  enabled: true
+  id: b4daef18-a154-48a0-930a-58fe4b9a8c5a
+  name: Webauthn Register Passwordless
+  priority: 90
+  providerId: webauthn-register-passwordless
+  updated: false
+- alias: VERIFY_PROFILE
+  config: {}
+  defaultAction: false
+  enabled: true
+  id: 1bee6d0b-c4ec-47fa-8dc2-53af849b50ee
+  name: Verify Profile
+  priority: 100
+  providerId: VERIFY_PROFILE
+  updated: false
+- alias: idp_link
+  config: {}
+  defaultAction: false
+  enabled: true
+  id: 61679357-c9f8-410b-8c47-11dd9a913cfe
+  name: Linking Identity Provider
+  priority: 120
+  providerId: idp_link
+  updated: false
+- alias: verifiable_credential_offer
+  config: {}
+  defaultAction: false
+  enabled: true
+  id: 036547c8-b5b0-41cc-939b-16216a387b61
+  name: Verifiable Credential Offer
+  priority: 130
+  providerId: verifiable_credential_offer
+  updated: false
+- alias: oid4vp-presentation
+  config: {}
+  defaultAction: false
+  enabled: true
+  id: 5a3b0872-45a9-489e-8490-d9fc8bd9c197
+  name: Link EUDI wallet
+  priority: 1001
+  providerId: oid4vp-presentation
+  updated: false
+requiredCredentials:
+- formLabel: password
+  input: true
+  secret: true
+  type: password
+  updated: false
+resetCredentialsFlow: ca89bf08-3c49-47d3-8ab3-1efd68aca443
+resetPasswordAllowed: false
+revokeRefreshToken: false
+smtpConfig: {}
+sslRequired: EXTERNAL
+ssoSessionIdleTimeout: 1800
+ssoSessionIdleTimeoutRememberMe: null
+ssoSessionMaxLifespan: 36000
+ssoSessionMaxLifespanRememberMe: null
+supportedLocales: []
+updated: false
+verifyEmail: null
+webAuthnPolicy:
+  acceptableAaguids: &id001 []
+  attestationConveyancePreference: not specified
+  authenticatorAttachment: not specified
+  avoidSameAuthenticatorRegister: false
+  createTimeout: 0
+  extraOrigins: *id001
+  requireResidentKey: not specified
+  residentKey: not specified
+  rpEntityName: keycloak
+  rpId: ''
+  signatureAlgorithms:
+  - ES256
+  - RS256
+  updated: false
+  userVerificationRequirement: not specified
+webAuthnPolicyPasswordless:
+  acceptableAaguids: *id001
+  attestationConveyancePreference: not specified
+  authenticatorAttachment: not specified
+  avoidSameAuthenticatorRegister: false
+  createTimeout: 0
+  extraOrigins: *id001
+  requireResidentKey: not specified
+  residentKey: required
+  rpEntityName: keycloak
+  rpId: ''
+  signatureAlgorithms:
+  - ES256
+  - RS256
+  updated: false
+  userVerificationRequirement: required
+requiredActionConfigs:
+- id: oid4vp-presentation
+  alias: oid4vp-presentation
+  providerId: oid4vp-presentation
+  config:
+    identityProvider: wallet
+    credentialConfigurationId: custom-login
+    offerClientId: wallet
+verifiableCredentialsEnabled: true

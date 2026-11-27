@@ -1,0 +1,56 @@
+attributes:
+  vc.credential_configuration_id: oid4vc_natural_person_jwt
+  vc.credential_contexts: oid4vc_natural_person
+  vc.credential_build_config.hash_algorithm: SHA-256
+  vc.supported_credential_types: oid4vc_natural_person
+  vc.format: jwt_vc_json
+  vc.binding_required_proof_types: attestation,jwt
+  include.in.token.scope: 'true'
+  vc.display: '[{"name":"Natural person verifiable credential","locale":"en"}]'
+  vc.cryptographic_binding_methods_supported: jwk
+  vc.expiry_in_seconds: '31536000'
+  vc.include_in_metadata: 'true'
+  vc.verifiable_credential_type: oid4vc_natural_person
+  vc.binding_required: 'true'
+  vc.credential_build_config.token_jws_type: vc+jwt
+  consent.screen.text: ${naturalPersonScopeConsentText}
+  display.on.consent.screen: 'true'
+description: 'OID4VCI credential scope that represents a natural person in format:
+  jwt_vc_json'
+id: oid4vc_natural_person_jwt
+name: oid4vc_natural_person_jwt
+protocol: oid4vc
+protocolMappers:
+- config:
+    userAttribute: username
+    claim.name: id
+  id: 1e727e89-7720-442a-887e-9a472a6a43bb
+  isUpdated: false
+  name: subject-id
+  protocolMapper: oid4vc-subject-id-mapper
+- config:
+    userAttribute: email
+    claim.name: email
+    aggregateAttributes: 'false'
+  id: 9571e2b3-c624-44b8-93ae-dbffd46c94d0
+  isUpdated: false
+  name: email
+  protocolMapper: oid4vc-user-attribute-mapper
+- config:
+    userAttribute: firstName
+    claim.name: firstName
+    aggregateAttributes: 'false'
+  id: e26819d7-bfe4-4204-8faa-e0fdb9010475
+  isUpdated: false
+  name: first-name
+  protocolMapper: oid4vc-user-attribute-mapper
+- config:
+    userAttribute: lastName
+    claim.name: familyName
+    aggregateAttributes: 'false'
+  id: 131e4d60-69e4-46d1-a066-de2d189b211e
+  isUpdated: false
+  name: last-name
+  protocolMapper: oid4vc-user-attribute-mapper
+realmId: demo
+scopeMappings: []
