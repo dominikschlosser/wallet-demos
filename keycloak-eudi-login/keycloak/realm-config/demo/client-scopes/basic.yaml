@@ -25,4 +25,3 @@ protocolMappers:
   name: sub
   protocolMapper: oidc-sub-mapper
 realmId: demo
-scopeMappings: []

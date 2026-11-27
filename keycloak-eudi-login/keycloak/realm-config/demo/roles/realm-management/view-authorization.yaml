@@ -1,8 +1,0 @@
-attributes: {}
-clientId: realm-management
-compositeRoles: []
-description: ${role_view-authorization}
-id: realm-management:view-authorization
-name: view-authorization
-realmId: demo
-updated: false

@@ -1,5 +1,4 @@
 attributes:
-  consent.screen.text: ''
   include.in.token.scope: 'false'
   display.on.consent.screen: 'false'
 description: OpenID Connect scope for add allowed web origins to the access token
@@ -15,4 +14,3 @@ protocolMappers:
   name: allowed web origins
   protocolMapper: oidc-allowed-origins-mapper
 realmId: demo
-scopeMappings: []

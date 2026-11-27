@@ -1,5 +1,5 @@
 attributes:
-  consent.screen.text: ${profileScopeConsentText}
+  consent.screen.text: "${profileScopeConsentText}"
   include.in.token.scope: 'true'
   display.on.consent.screen: 'true'
 description: 'OpenID Connect built-in scope: profile'
@@ -173,4 +173,3 @@ protocolMappers:
   name: updated at
   protocolMapper: oidc-usermodel-attribute-mapper
 realmId: demo
-scopeMappings: []

@@ -1,6 +1,3 @@
-# A second German PID test identity, for a second account in the demo.
-# The claims follow the built-in german-pid-sdjwt template (German PID Rulebook 1.0.0).
-# Lena Fischer is a made-up test person.
 name: german-pid-lena
 description: German PID of the test person LENA FISCHER
 format: sdjwt

@@ -1,40 +1,23 @@
-alwaysDisplayInConsole: false
 attributes:
   post.logout.redirect.uris: http://localhost:3000/*
   pkce.code.challenge.method: S256
-authenticationFlowBindingOverrides: {}
-baseUrl: null
-bearerOnly: false
 clientAuthenticatorType: client-secret
 clientId: demo-app
 clientScopes:
   web-origins: true
-  acr: true
-  address: false
-  phone: false
   profile: true
-  roles: true
-  offline_access: false
-  microprofile-jwt: false
   basic: true
   email: true
-consentRequired: false
-description: null
 directAccessGrantsEnabled: false
 enabled: true
-frontchannelLogout: false
 fullScopeAllowed: true
 id: demo-app
-implicitFlowEnabled: false
-managementUrl: null
 multiValueAttributes:
   post.logout.redirect.uris:
   - http://localhost:3000/*
   pkce.code.challenge.method:
   - S256
 name: Wallet login demo app
-nodeReRegistrationTimeout: -1
-notBefore: 0
 protocol: openid-connect
 protocolMappers:
 - config:
@@ -151,14 +134,7 @@ publicClient: true
 realmId: demo
 redirectUris:
 - http://localhost:3000/*
-registrationToken: null
-rootUrl: null
-scope: []
-scopeMappings: []
-secret: null
-serviceAccountsEnabled: false
 standardFlowEnabled: true
-surrogateAuthRequired: false
 updated: false
 webOrigins:
 - http://localhost:3000

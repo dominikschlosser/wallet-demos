@@ -19,7 +19,6 @@ attributes:
   vc.signing_key_id: Yv9co6a1ogsE0pACwXSudC8dAz5C9yCF7RoMK5r_XYM
   vc.sd_jwt.number_of_decoys: '10'
   vc.credential_identifier: custom-login
-description: null
 id: custom-login
 name: custom-login
 protocol: oid4vc
@@ -32,4 +31,3 @@ protocolMappers:
   name: idp_link and pid_hash
   protocolMapper: oid4vp-bound-subject-mapper
 realmId: demo
-scopeMappings: []

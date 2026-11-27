@@ -1,6 +1,3 @@
-# Keycloak's realm "demo" is a verifier (wallet login) and an issuer (the login credential).
-# The access certificate of Keycloak's key and the registration certificate of the intended use
-# "wallet-login" are pinned in the wallet identity provider of keycloak/realm-config/demo.yaml.
 identifier:
   - identifier: DETEST.4B43444D4F4C4F47
 tradeName: Keycloak Wallet Login Demo
@@ -19,8 +16,6 @@ services:
           - lang: en
             content: Sign in to the Keycloak demo
         credentials:
-          # The claims the PID binding hashes into pid_hash. Keep them in sync with
-          # --spi-oid4vp-reference-credential-binding--pid--claims in compose.yaml.
           - format: dc+sd-jwt
             meta:
               vct_values: [urn:eudi:pid:de:1]

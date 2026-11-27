@@ -1,10 +1,8 @@
-<#-- Adapted from the offer page of eudi-dev v3.11.1 (Apache-2.0), which is based on Keycloak's keycloak.v2 template: QR code, a link that opens the offer in the web wallet, the openid-credential-offer:// link, and Continue / Cancel. Compare it with Keycloak's template after an upgrade. -->
 <#import "template.ftl" as layout>
 <#import "buttons.ftl" as buttons>
 <#import "divider.ftl" as divider>
 <#import "qr-code.ftl" as qr>
 <@layout.registrationLayout displayRequiredFields=false displayMessage=!messagesPerField.existsError('credentialOffer'); section>
-<!-- template: oid4vc-credential-offer.ftl -->
     <#if section = "header">
         ${msg("credentialOfferTitle", credentialDisplayName)}
     <#elseif section = "form">
@@ -13,7 +11,6 @@
         </div>
         <@divider.or />
         <div id="kc-credential-offer-links" class="${properties.kcFormGroupClass!}">
-            <#-- The wallet's web address takes the same parameters as the openid-credential-offer:// link. -->
             <a id="credential-offer-web-wallet-link" href="${properties.walletUrl}/credential-offer?${credentialOffer.uri?keep_after("?")}" target="_blank" rel="noopener"
                class="${properties.kcButtonSecondaryClass!} ${properties.kcButtonBlockClass!}">${msg("credentialOfferWebWallet", properties.walletUrl?keep_after("://"))}</a>
             <a id="credential-offer-uri-link" href="${credentialOffer.uri}"

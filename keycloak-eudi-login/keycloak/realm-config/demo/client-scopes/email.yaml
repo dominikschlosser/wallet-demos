@@ -1,5 +1,5 @@
 attributes:
-  consent.screen.text: ${emailScopeConsentText}
+  consent.screen.text: "${emailScopeConsentText}"
   include.in.token.scope: 'true'
   display.on.consent.screen: 'true'
 description: 'OpenID Connect built-in scope: email'
@@ -32,4 +32,3 @@ protocolMappers:
   name: email verified
   protocolMapper: oidc-usermodel-property-mapper
 realmId: demo
-scopeMappings: []

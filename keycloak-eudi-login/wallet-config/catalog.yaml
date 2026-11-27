@@ -1,6 +1,3 @@
-# The login credential Keycloak issues. The wallet puts the credential CA on its EAA list, so it
-# shows the issued credential as trusted. custom-login-ca.pem is the CA in the login-credential-trust
-# identity provider of keycloak/realm-config/demo.yaml.
 name: Keycloak demo login credential
 category: eaa
 credentials:
