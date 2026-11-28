@@ -1,8 +1,9 @@
 # Keycloak wallet login
 
-Users log in to Keycloak with an EUDI wallet. The wallet presents the German PID and, once it has it,
-a login credential that Keycloak issued for this demo. A user without a wallet link proves the account
-with a password once. Recovery works with a password or with BundID.
+Users log in to Keycloak with an EUDI wallet. The wallet presents the German PID (person
+identification data, the ID card in the wallet). After the first login it also presents a login
+credential that Keycloak issued for this demo. A user who loses the login credential gets access back
+with a password or with BundID, and gets a new one.
 
 This README explains the configuration: what Keycloak, the extensions and the wallet need for these
 flows, and where each setting lives.
@@ -37,28 +38,39 @@ waits for Cassandra.
 Keycloak starts without accounts. `docker compose down -v` deletes the accounts and the master realm.
 The app loads keycloak-js from jsdelivr, so the browser needs internet access.
 
-| Wallet test data | |
+| Wallet test PID | Use |
 |---|---|
 | Erika Mustermann, born in Berlin | Default PID |
-| Lena Fischer, born in Hamburg | Second PID: "Edit" in the consent dialog, pick "pid" alone, select Lena, "Done" |
+| Lena Fischer, born in Hamburg | A second account: "Edit" in the consent dialog, pick "pid" alone, select Lena, "Done" |
 
 ## How it works
+
+The app only starts a login or an account action (a Keycloak required action, `kc_action`). The
+user then works on Keycloak's pages, in the wallet and in the BundID simulator. Keycloak keeps the
+realm in files, and users and sessions in Cassandra.
 
 ```mermaid
 flowchart TB
   B([Browser]) --> App["Demo app :3000"]
-  B -- "Open wallet app" --> W["eudi-dev wallet :8085"]
-  App -- "OIDC, kc_action" --> KC["Keycloak :8080"]
+  App -- "redirect: login or kc_action" --> KC["Keycloak :8080"]
+  B -- "login, registration, offer pages" --> KC
+  B -- "Open wallet app" --> W["Web wallet :8085"]
+  B -- "simulator page" --> BID["BundID simulator :8090"]
   W -- "OID4VP: PID, login credential" --> KC
   W -- "OID4VCI: redeem offer" --> KC
-  KC -. "trust lists, PID status list" .-> W
-  KC -- SAML --> BID["BundID simulator :8090"]
+  KC -- SAML --> BID
+  KC -. "fetches" .-> TL["eudi-dev trust lists :8085, PID status list :8086"]
   KC --> FS[("filestore: realm YAML")]
   KC --> C[("Cassandra: users, sessions")]
 ```
 
-A wallet login finds the account through the login credential. Without one, the user proves the
-account once:
+The login credential holds two claims. `idp_link` is the account's link to the wallet. `pid_hash` is a
+keyed hash of the PID it was issued for, so it only works together with that PID.
+
+### Wallet login
+
+The wallet presents the PID, and the login credential if it has one. Without a login credential, the
+user proves the account once with its password. Keycloak runs the flow `wallet first login` for this.
 
 ```mermaid
 flowchart TD
@@ -68,67 +80,88 @@ flowchart TD
   L -- yes --> H{"pid_hash matches the PID?"}
   H -- no --> X
   H -- yes --> OK["Logged in to the account linked to idp_link"]
-  L -- no --> F["wallet first login: username and password"]
-  F --> K["Link the wallet, offer a new login credential"]
+  L -- no --> F["Asks for username and password of the existing account"]
+  F --> K["Links the wallet, offers a new login credential"]
   K --> OK
 ```
 
-Registration creates the account without a password and binds it to the PID:
+### Registration
+
+The account has no password. The PID presentation links it to the wallet, and the offer page hands
+out the login credential.
 
 ```mermaid
 sequenceDiagram
   actor U as User
-  participant App
   participant KC as Keycloak
   participant W as Wallet
-  U->>App: Register with the wallet
-  App->>KC: registration
-  U->>KC: username, email, name
+  U->>KC: Register with the wallet: username, email, name
   KC->>KC: create the account
   KC->>W: PID request
+  U->>W: approve
   W->>KC: PID
   KC->>KC: link the wallet: new idp_link, pid_hash
-  KC->>W: credential offer
+  KC->>U: offer page
+  U->>W: approve the offer
   W->>KC: pre-authorized code, proof with key attestation
   KC->>W: login credential (idp_link, pid_hash)
-  KC->>App: ID token
+  U->>KC: Continue
+  KC->>U: back to the app, logged in
 ```
 
-Recovery after a lost wallet goes through BundID, which only logs in accounts that linked it:
+A registration that presents another account's login credential is refused
+(`oid4vpPresentationOtherUser`).
+
+### Recovery
+
+With a password, recovery is the "no" branch of the wallet login above. With BundID, the app sends
+the user to BundID and asks for a new wallet link in the same request. BundID only logs in accounts
+that linked it before. Its first broker login flow (Keycloak's flow for an identity provider login
+without a linked account) is `bundid link only`, which denies.
 
 ```mermaid
 sequenceDiagram
   actor U as User
-  participant App
   participant KC as Keycloak
   participant BID as BundID
   participant W as New wallet
-  U->>App: Lost your wallet? Recover with BundID
-  App->>KC: kc_idp_hint=bundid, kc_action=oid4vp-presentation
+  U->>KC: Lost your wallet? (kc_idp_hint=bundid, kc_action=oid4vp-presentation)
   KC->>BID: SAML request
-  BID->>KC: bPK2
-  KC->>KC: account linked to the bPK2, or deny
+  U->>BID: log in
+  BID->>KC: bPK2, the pseudonymous person id
+  KC->>KC: find the account linked to the bPK2, or deny
   KC->>W: PID request
   W->>KC: PID
   KC->>KC: link the new wallet
   KC->>W: offer of a new login credential
-  KC->>App: ID token
+  KC->>U: back to the app, logged in
 ```
 
-### Walkthrough
+### Who presents the PID
 
-| Step | In the app | Result |
+Keycloak does not compare the PID with the account, since the accounts hold no verified attributes.
+The demo assumes that the person who presents the PID owns the account. The login credential ties the
+PID to the account from then on. A service that needs the check compares the PID claims with
+business attributes of the account.
+
+## Try it
+
+| Step | Do | Result |
 |---|---|---|
-| 1 | "Register with the wallet", fill in Erika's name, approve the PID | Account without a password, login credential in the wallet |
+| 1 | "Register with the wallet", enter a username, an email address and Erika's name, approve the PID, approve the offer | Account without a password, login credential in the wallet |
 | 2 | Log out, "Log in with the wallet" | Logged in with PID and login credential |
-| 3 | "Set a password", "Link BundID" (in the simulator: any "fachlicher Kontext", "Person übernehmen") | Two recovery methods |
-| 4 | Delete the login credential in the web wallet, log in with the wallet | Password prompt, wallet linked again, new login credential |
-| 5 | Delete it again, "Lost your wallet? Recover with BundID" | BundID login, PID presentation, new login credential |
+| 3 | "Set a password" | Password set |
+| 4 | "Link BundID", "Continue". In the simulator enter any "fachlicher Kontext", click "Person übernehmen" | BundID linked |
+| 5 | Delete the login credential in the web wallet ("Delete" on its card), log out, "Log in with the wallet" | Asks for username and password, links the wallet, offers a new login credential |
+| 6 | Delete it again, log out, "Lost your wallet? Recover with BundID" | BundID login, PID presentation, new login credential |
 
-In the web wallet, "Approve" sends what the wallet picked and "Edit" picks other credentials. The
-offer page opens the wallet in a new tab: approve there, close the tab, click "Continue". A
-registration that presents another account's login credential is refused
-(`oid4vpPresentationOtherUser`). The app shows the ID token claims and the userinfo response.
+- In the web wallet's consent dialog, "Approve" sends what the wallet picked, "Edit" picks other
+  credentials.
+- The credential offer page opens the wallet in a new tab ("Open in localhost:8085"). Approve there,
+  close the tab and click "Continue".
+- "Link a new wallet" in the app asks a logged-in user for a PID and offers a login credential for
+  the wallet that presents it.
+- The app shows the ID token claims and the userinfo response.
 
 ## Files
 
@@ -140,9 +173,12 @@ registration that presents another account's login credential is refused
 | `keycloak/realm-config/demo.yaml` | The demo realm: identity providers, mappers, flows, required actions, keys |
 | `keycloak/realm-config/demo/` | Its clients, client scopes and roles |
 | `keycloak/wallet-ca.pem` | CA of the wallet's TLS certificates, in Keycloak's truststore |
-| `keycloak/themes/wallet-demo/` | Login theme: the offer page links to the web wallet. `oid4vc-credential-offer.ftl` is adapted from the offer page of eudi-dev v3.11.1 (Apache-2.0), which is based on Keycloak's `keycloak.v2` template. Compare it with Keycloak's template after an upgrade |
+| `keycloak/themes/wallet-demo/` | Login theme: the offer page links to the web wallet |
 | `wallet-config/` | Wallet: PIDs, relying party registration, catalog entry of the login credential |
 | `app/` | Demo app with [keycloak-js](https://www.npmjs.com/package/keycloak-js) |
+
+`oid4vc-credential-offer.ftl` is adapted from the offer page of eudi-dev v3.11.1 (Apache-2.0), which
+is based on Keycloak's `keycloak.v2` template. Compare it with Keycloak's template after an upgrade.
 
 There is no setup script. Everything is in these files, including keys and certificates as plain
 values. The realm files are mounted read-only. After a change, run `docker compose restart keycloak`.
@@ -196,7 +232,7 @@ are hidden on the login page:
 | `login-credential-trust` | Issuer of the login credential | The demo's credential CA in `trustedCertificates`, `servedCredentialTypes: urn:example:custom_login` |
 | `wallet-provider-trust` | Key attestations of wallets | `trustListUrl` of the wallet providers list, the pinned signer |
 
-### Wallet login
+### Wallet identity provider
 
 The identity provider `wallet` (provider `oid4vp`) is the verifier:
 
@@ -232,11 +268,12 @@ credential claims into user session notes. Their sync mode is `FORCE`, see
 |---|---|---|
 | `verifiableCredentialsEnabled: true` | `demo.yaml` | OID4VCI for the realm |
 | Client scope `custom-login`, protocol `oid4vc` | `demo/client-scopes/custom-login.yaml` | The credential configuration |
-| `vc.format`, `vc.credential_configuration_id`, type | same | SD-JWT VC of type `urn:example:custom_login` |
-| `vc.signing_key_id` | same | ES256 with the key `login-credential-signing-key` |
+| `vc.format`, `vc.credential_configuration_id`, `vc.verifiable_credential_type` | same | SD-JWT VC of type `urn:example:custom_login` |
+| `vc.credential_signing_alg`, `vc.signing_key_id` | same | ES256 with the key `login-credential-signing-key` |
 | `vc.binding_required`, `jwt` proofs, `vc.key_attestations_required` | same | Bound to a wallet key with a key attestation |
 | Mapper `oid4vp-bound-subject-mapper` | same | Fills `idp_link` and `pid_hash` from what the extension recorded when it linked the wallet |
 | Client `wallet`, `oid4vci.enabled` | `demo/clients/wallet.yaml` | The public client the offer is issued to |
+| `custom-login` as optional client scope | same | Without it Keycloak cannot issue the credential to the client. This is the assignment the filestore patch keeps |
 | `oid4vci.attester_trust_idps: wallet-provider-trust` | same | Key attestations are checked against the wallet providers list |
 | Key component `login-credential-signing-key` | `demo.yaml` | ES256 key with a certificate of the demo's credential CA. Tokens keep the RS256 key |
 
@@ -262,9 +299,13 @@ The app starts required actions with keycloak-js:
 
 | Required action | From | Does |
 |---|---|---|
-| `oid4vp-presentation` | oid4vp extension, config in `requiredActionConfigs` | Asks for a PID, links the wallet to the logged-in account |
-| `verifiable_credential_offer` | Keycloak | Shows the offer page. The extension adds it to the current login whenever it links a wallet |
+| `oid4vp-presentation` | oid4vp extension, config in `requiredActionConfigs` | Asks for a PID, links the wallet to the logged-in account and offers the login credential |
+| `verifiable_credential_offer` | Keycloak | Shows the offer page. The extension adds it to the current login, not to the account, whenever it links a wallet |
 | `UPDATE_PASSWORD`, `idp_link` | Keycloak | Set a password, link BundID |
+
+Three parts link wallets and add the offer: the authenticators `oid4vp-subject-binding` and
+`oid4vp-presentation` and the required action `oid4vp-presentation`. All three name the credential
+and the client of the offer, see [Values that must match](#values-that-must-match).
 
 ### BundID
 
@@ -296,9 +337,9 @@ The wallet reads `wallet-config/`:
 | `relying-parties/keycloak.yaml` | Keycloak's registration with the registrar: the intended use `wallet-login` and the claims it may request |
 | `catalog.yaml`, `custom-login-ca.pem` | The login credential type and its CA, so the wallet shows it as trusted |
 
-`EUDI_DEV_AUTO_ACCEPT=false` shows the consent dialog. With `EUDI_DEV_SEED`, the wallet derives the same
-keys on every start. It issues new certificates each time, but with these keys. The trust list signers, access
-and registration certificates pinned in the realm therefore stay valid.
+`EUDI_DEV_AUTO_ACCEPT=false` shows the consent dialog. The wallet issues new certificates on each
+start, but `EUDI_DEV_SEED` keeps the keys the same, so the certificates pinned in the realm still
+verify.
 
 ## Values that must match
 
@@ -313,14 +354,6 @@ and registration certificates pinned in the realm therefore stay valid.
 | Signing key | `vc.signing_key_id` of `custom-login.yaml` is the kid of `login-credential-signing-key`, the SHA-256 of its public key |
 | Credential CA | `login-credential-trust`, the certificate of `login-credential-signing-key`, `wallet-config/custom-login-ca.pem` |
 | Wallet seed | `EUDI_DEV_SEED`, every pinned wallet certificate, `keycloak/wallet-ca.pem` |
-
-## Who presents the PID
-
-The demo assumes that the person who presents the PID is the person who registers the account or
-logs in to it with a password or BundID. Keycloak does not compare the PID with the account,
-since the accounts hold no verified attributes. The login credential ties the PID to an account from
-then on. A service that needs the check compares the PID claims with business attributes of the
-account, which is outside this demo.
 
 ## Limitations
 
@@ -364,15 +397,12 @@ Other gaps of filestore 3.2.1:
 
 ### Demo
 
-| Limitation | Consequence |
-|---|---|
-| The wallet keeps everything in memory | After a wallet restart the login credentials are gone and a wallet login asks for the password, as in step 4 |
-| The trust list signers, access and registration certificates in `demo.yaml` expire on 2027-11-27 | Take new ones from the wallet ("Trust & certificates", "Registrar") and replace them in the file |
-| The admin console does not show the demo realm | Keycloak grants the master realm's admin access only to realms it creates. Change the files in `keycloak/realm-config/` |
-| A user who registered with the wallet has no password | Without a password or BundID, losing the login credential locks the user out |
-| The registration form creates the account before the PID presentation | A failed or cancelled presentation leaves an account without password or wallet link, and its username is taken |
-| "No client scopes found for credential configuration 'custom-login'" at the redemption of the pre-authorized code | Harmless: Keycloak then finds the scope in the realm. At issuance it means the filestore problem above |
-| The BundID simulator does not sign its SAML responses | The `bundid` identity provider accepts unsigned ones, so anyone who knows a linked bPK2 can log in. A real BundID connection checks the signature |
-
-Keycloak's main branch shows the same behaviour for accounts without a password, aborted
-registrations and the "No client scopes found" warning.
+| Limitation | Consequence | Keycloak main |
+|---|---|---|
+| The wallet keeps everything in memory | After a wallet restart the login credentials are gone and a wallet login asks for the password, as in step 5 | |
+| The trust list signers, access and registration certificates in `demo.yaml` expire on 2027-11-27 | Take new ones from the wallet ("Trust & certificates", "Registrar") and replace them in the file | |
+| The admin console does not show the demo realm | Keycloak grants the master realm's admin access only to realms it creates. Change the files in `keycloak/realm-config/` | |
+| A user who registered with the wallet has no password | Without a password or BundID, losing the login credential locks the user out | Same |
+| The registration form creates the account before the PID presentation | A failed or cancelled presentation leaves an account without password or wallet link, and its username is taken | Same |
+| "No client scopes found for credential configuration 'custom-login'" at the redemption of the pre-authorized code | Harmless: Keycloak then finds the scope in the realm. At issuance it means the filestore problem above and the issuance fails | Same |
+| The BundID simulator does not sign its SAML responses | The `bundid` identity provider accepts unsigned ones, so anyone who knows a linked bPK2 can log in. A real BundID connection checks the signature | |
