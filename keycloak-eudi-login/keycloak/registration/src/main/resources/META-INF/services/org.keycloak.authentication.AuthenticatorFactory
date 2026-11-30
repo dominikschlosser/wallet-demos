@@ -1,0 +1,3 @@
+io.github.dominikschlosser.walletdemos.registration.RegistrationMethodAuthenticatorFactory
+io.github.dominikschlosser.walletdemos.registration.RegistrationMethodConditionFactory
+io.github.dominikschlosser.walletdemos.registration.ReplaceLinkAuthenticatorFactory
