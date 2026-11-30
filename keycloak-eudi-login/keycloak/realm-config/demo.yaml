@@ -562,6 +562,7 @@ identityProviders:
   updated: false
 loginTheme: wallet-demo
 loginWithEmailAllowed: true
+masterAdminClient: master-realm
 name: demo
 refreshTokenMaxReuse: 0
 registrationAllowed: true

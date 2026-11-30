@@ -215,6 +215,7 @@ The realm holds only what the flows use:
 | Client scopes | `basic` (`sub`, `auth_time`), `profile`, `email`, `web-origins` (CORS for the app), `custom-login` |
 | Flows | `browser` with its subflow `forms`, `clients` (client authentication at the token endpoint) and the flows under [Flows](#flows) |
 | Required actions | `UPDATE_PASSWORD`, `idp_link`, `verifiable_credential_offer`, `oid4vp-presentation` |
+| Admin client in master | `masterAdminClient: master-realm`, so the admin of the master realm can manage the demo realm in the admin console. Without it the console lists no realms. See [Demo](#demo) |
 
 There is no direct grant, password reset, OTP or WebAuthn, and no client registration policy.
 The `account` client has no login of its own: there is no account console.
@@ -389,7 +390,7 @@ Gaps of filestore 3.2.2:
 |---|---|---|
 | The wallet keeps everything in memory | After a wallet restart the login credentials are gone and a wallet login asks for the password, as in step 5 | |
 | The trust list signers, access and registration certificates in `demo.yaml` expire on 2027-11-27 | Take new ones from the wallet ("Trust & certificates", "Registrar") and replace them in the file | |
-| The admin console does not show the demo realm | Keycloak grants the master realm's admin access only to realms it creates. Change the files in `keycloak/realm-config/` | |
+| The demo realm uses the master realm's own admin client `master-realm` | Deleting the demo realm deletes `master-realm` with it, and the admin console of the master realm stops working | |
 | A user who registered with the wallet has no password | Without a password or BundID, losing the login credential locks the user out | Same |
 | The registration form creates the account before the PID presentation | A failed or cancelled presentation leaves an account without password or wallet link, and its username is taken | Same |
 | "No client scopes found for credential configuration 'custom-login'" at the redemption of the pre-authorized code | Harmless: Keycloak then finds the scope in the realm | Same |
