@@ -5,10 +5,7 @@ const redirectUri = window.location.origin + "/";
 
 const actions = {
   "wallet-login": () => keycloak.login({ redirectUri, idpHint: "wallet" }),
-  register: async () => {
-    sessionStorage.setItem("registering", "true");
-    window.location.assign(`${await keycloak.createRegisterUrl({ redirectUri })}&kc_action=UPDATE_PASSWORD`);
-  },
+  register: () => keycloak.register({ redirectUri }),
   login: () => keycloak.login({ redirectUri }),
   "bundid-recovery": () => keycloak.login({ redirectUri, idpHint: "bundid", action: "oid4vp-presentation" }),
   "add-password": () => keycloak.login({ redirectUri, action: "UPDATE_PASSWORD" }),
@@ -17,13 +14,10 @@ const actions = {
   logout: () => keycloak.logout({ redirectUri }),
 };
 
-const callback = new URLSearchParams(window.location.hash.slice(1) || window.location.search);
-const registering = sessionStorage.getItem("registering") === "true";
-sessionStorage.removeItem("registering");
-
 function actionStatus() {
-  const status = callback.get("kc_action_status");
-  return status ? `${callback.get("kc_action")}: ${status}` : "";
+  const params = new URLSearchParams(window.location.hash.slice(1) || window.location.search);
+  const status = params.get("kc_action_status");
+  return status ? `${params.get("kc_action")}: ${status}` : "";
 }
 
 async function show(authenticated) {
@@ -54,9 +48,7 @@ try {
 } catch (error) {
   document.getElementById("status").textContent = `Keycloak is not reachable: ${error?.error ?? error}`;
 }
-if (authenticated && registering && callback.get("kc_action") === "UPDATE_PASSWORD") {
-  await keycloak.login({ redirectUri, action: "idp_link:bundid" });
-} else if (authenticated !== undefined) {
+if (authenticated !== undefined) {
   await show(authenticated);
   document.getElementById("status").textContent = status;
 }
