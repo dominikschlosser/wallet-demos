@@ -63,6 +63,7 @@ services:
       - --spi-datastore--provider=file
       - --spi-datastore--cassandra--areas=user,user-session,auth-session,login-failure,single-use-object,revoked-token
       - --spi-map-storage--file--dir=/opt/keycloak/data/filestore
+      - --spi-datastore--file--resources-version-seed=wallet-demo
       - --spi-oid4vp-reference-credential-binding--pid--credential-types=urn:eudi:pid:de:1
       - --spi-oid4vp-reference-credential-binding--pid--claims=family_name,given_name,place_of_birth.locality
     environment:

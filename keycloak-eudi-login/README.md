@@ -193,6 +193,7 @@ The server options are in `compose.yaml`.
 | `--features=stateless,oid4vc-vci,oid4vc-vci-preauth-code` | No SQL database, and OID4VCI with the pre-authorized code grant for the login credential |
 | `--features-disabled=authorization,admin-fine-grained-authz,organization`, `--spi-connections-jpa--legacy-enabled=false` | Features that need the SQL database, which a stateless Keycloak does not have |
 | `--spi-datastore--provider=file`, `--spi-map-storage--file--dir` | The filestore keeps realms, clients, flows and identity providers as YAML |
+| `--spi-datastore--file--resources-version-seed` | Pins the theme resources tag. Without it the login pages load no CSS, see [Limitations](#filestore) |
 | `--spi-datastore--cassandra--areas=user,user-session,...` | Users and sessions live in Cassandra (`KC_SPI_CASSANDRA_CONNECTION_*`) |
 | `--spi-oid4vp-reference-credential-binding--pid--credential-types`, `--...--claims` | The PID claims the oid4vp extension hashes into `pid_hash` |
 | `KC_TRUSTSTORE_PATHS` | Trusts the wallet CA. The wallet's issuer serves the status list of the PIDs over https |
@@ -381,6 +382,9 @@ Other gaps of filestore 3.2.1:
   demo has them in the realm file.
 - A write the admin API refuses can still reach the realm file, for example a refused change of a
   client's protocol.
+- Without a database and without `--spi-datastore--file--resources-version-seed`, it sets no theme
+  resources tag. Keycloak then puts its version (`26.8.2`) into the resource URLs, which its
+  `/resources` endpoint rejects with 404, so the login pages show no styles.
 - Deleting a realm leaves its users in Cassandra, and a new realm with the same name gets them back.
 
 ### Keycloak 26.8.2
