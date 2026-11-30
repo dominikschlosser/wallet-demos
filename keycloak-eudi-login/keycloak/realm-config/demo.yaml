@@ -72,11 +72,18 @@ authenticationExecutions:
   priority: 50
   requirement: ALTERNATIVE
   updated: false
+- authenticator: replace-identity-provider-link
+  autheticatorFlow: false
+  id: 2f6d8b13-9e47-4c05-a8d2-7b1e3c9f0a65
+  parentFlowId: b995b508-cc70-4734-ac31-b6174955f2e6
+  priority: 10
+  requirement: REQUIRED
+  updated: false
 - authenticator: idp-username-password-form
   autheticatorFlow: false
   id: 6aa38d4e-a911-4494-84b4-8f22a42eab8e
   parentFlowId: b995b508-cc70-4734-ac31-b6174955f2e6
-  priority: 0
+  priority: 20
   requirement: REQUIRED
   updated: false
 - authenticator: oid4vp-subject-binding
@@ -84,7 +91,7 @@ authenticationExecutions:
   autheticatorFlow: false
   id: 9b070671-8da9-4072-938d-666fa2b5b5b7
   parentFlowId: b995b508-cc70-4734-ac31-b6174955f2e6
-  priority: 1
+  priority: 40
   requirement: REQUIRED
   updated: false
 - authenticator: registration-page-form
@@ -106,7 +113,7 @@ authenticationExecutions:
   authenticatorConfig: 95894b8e-0a06-4afd-8eed-99b4de04755a
   autheticatorFlow: false
   id: 1f1bdbc3-27f1-4305-ae67-7282df27b1c6
-  parentFlowId: 7143bce8-94a7-4673-96c3-4f77a3e9e45b
+  parentFlowId: 3f0d6a52-8c1e-4b7a-9d2f-5a6e1c0b7d41
   priority: 1
   requirement: REQUIRED
   updated: false
@@ -116,6 +123,79 @@ authenticationExecutions:
   id: 5c206893-97b1-4960-93e1-34b58e6be352
   parentFlowId: b9394ea5-02f1-45d1-9467-81094c59b4d6
   priority: 0
+  requirement: REQUIRED
+  updated: false
+- authenticator: registration-method
+  authenticatorConfig: c8e5a1f3-2d4b-4a6e-9f17-3b8d0e2c5a94
+  autheticatorFlow: false
+  id: 0d3c8f61-7a2e-4b95-8c14-6e0f2a9d3b77
+  parentFlowId: 7143bce8-94a7-4673-96c3-4f77a3e9e45b
+  priority: 1
+  requirement: REQUIRED
+  updated: false
+- autheticatorFlow: true
+  flowId: 3f0d6a52-8c1e-4b7a-9d2f-5a6e1c0b7d41
+  id: 5e9a2c47-1b6d-4f08-93e5-c7a4d0b2f816
+  parentFlowId: 7143bce8-94a7-4673-96c3-4f77a3e9e45b
+  priority: 2
+  requirement: CONDITIONAL
+  updated: false
+- authenticator: conditional-registration-method
+  authenticatorConfig: e1b7c3d9-4f2a-4c8e-a5d6-0f9b2e7a3c18
+  autheticatorFlow: false
+  id: a7f3d915-6c2e-4e40-b8d1-2f5c9e0a4b63
+  parentFlowId: 3f0d6a52-8c1e-4b7a-9d2f-5a6e1c0b7d41
+  priority: 0
+  requirement: REQUIRED
+  updated: false
+- autheticatorFlow: true
+  flowId: 6c2b9e14-0d7a-4f3e-8a51-2e9b7c4d1f60
+  id: 2b8e4f0a-9d1c-4a73-b5e6-8c0f3d7a1e29
+  parentFlowId: d53edc75-98e2-40a4-94c3-562ad124548a
+  priority: 20
+  requirement: CONDITIONAL
+  updated: false
+- authenticator: conditional-user-configured
+  autheticatorFlow: false
+  id: 4c1a7e93-2f5d-4b86-a0e9-6d3b8f2c5a17
+  parentFlowId: 6c2b9e14-0d7a-4f3e-8a51-2e9b7c4d1f60
+  priority: 0
+  requirement: REQUIRED
+  updated: false
+- authenticator: auth-otp-form
+  autheticatorFlow: false
+  id: 8f2d6b04-3e7a-4c59-91b8-0a5e4c7d2f36
+  parentFlowId: 6c2b9e14-0d7a-4f3e-8a51-2e9b7c4d1f60
+  priority: 1
+  requirement: REQUIRED
+  updated: false
+- autheticatorFlow: true
+  flowId: 9a4e1d27-5b3c-4e8f-b6a0-7d2c3f1e8b52
+  id: 6d0b3a85-4c2f-4e17-a9d8-1f7e5b3c9a04
+  parentFlowId: b995b508-cc70-4734-ac31-b6174955f2e6
+  priority: 30
+  requirement: CONDITIONAL
+  updated: false
+- authenticator: conditional-user-configured
+  autheticatorFlow: false
+  id: b3e9f172-5a8d-4d06-8c4b-2e7a1d9f6c58
+  parentFlowId: 9a4e1d27-5b3c-4e8f-b6a0-7d2c3f1e8b52
+  priority: 0
+  requirement: REQUIRED
+  updated: false
+- authenticator: auth-otp-form
+  autheticatorFlow: false
+  id: d5a1c8e6-7b3f-4f92-b0e4-9c6d2a8f1b73
+  parentFlowId: 9a4e1d27-5b3c-4e8f-b6a0-7d2c3f1e8b52
+  priority: 1
+  requirement: REQUIRED
+  updated: false
+- authenticator: oid4vp-subject-binding
+  authenticatorConfig: 3e8c1a52-7d94-4b6f-a0e3-5c2b9f7d1e86
+  autheticatorFlow: false
+  id: 7b2e9d41-3c58-4a6f-b1d7-0e4a8c3f5b92
+  parentFlowId: c4a7e2d9-1f6b-4e83-9a5c-2d8b0f3e7a14
+  priority: 10
   requirement: REQUIRED
   updated: false
 authenticationFlows:
@@ -158,6 +238,30 @@ authenticationFlows:
   providerId: form-flow
   topLevel: false
   updated: false
+- alias: wallet registration wallet
+  builtIn: false
+  id: 3f0d6a52-8c1e-4b7a-9d2f-5a6e1c0b7d41
+  providerId: basic-flow
+  topLevel: false
+  updated: false
+- alias: browser conditional otp
+  builtIn: false
+  id: 6c2b9e14-0d7a-4f3e-8a51-2e9b7c4d1f60
+  providerId: basic-flow
+  topLevel: false
+  updated: false
+- alias: wallet first login conditional otp
+  builtIn: false
+  id: 9a4e1d27-5b3c-4e8f-b6a0-7d2c3f1e8b52
+  providerId: basic-flow
+  topLevel: false
+  updated: false
+- alias: wallet post login
+  builtIn: false
+  id: c4a7e2d9-1f6b-4e83-9a5c-2d8b0f3e7a14
+  providerId: basic-flow
+  topLevel: true
+  updated: false
 - alias: bundid link only
   builtIn: false
   id: b9394ea5-02f1-45d1-9467-81094c59b4d6
@@ -171,12 +275,28 @@ authenticatorConfigs:
     offerClientId: wallet
   id: '04293713-6b45-4766-b40a-0a280c719db4'
   updated: false
+- alias: wallet-post-login-subject-binding
+  config:
+    credentialConfigurationId: custom-login
+    offerClientId: wallet
+  id: 3e8c1a52-7d94-4b6f-a0e3-5c2b9f7d1e86
+  updated: false
 - alias: wallet-registration-presentation
   config:
     credentialConfigurationId: custom-login
     identityProvider: wallet
     offerClientId: wallet
   id: 95894b8e-0a06-4afd-8eed-99b4de04755a
+  updated: false
+- alias: registration-method
+  config:
+    identityProvider: bundid
+  id: c8e5a1f3-2d4b-4a6e-9f17-3b8d0e2c5a94
+  updated: false
+- alias: registration-method-wallet
+  config:
+    method: wallet
+  id: e1b7c3d9-4f2a-4c8e-a5d6-0f9b2e7a3c18
   updated: false
 - alias: bundid-deny
   config:
@@ -262,6 +382,14 @@ components:
   parentId: demo
   providerId: oid4vp-reference-binding-generated
   providerType: org.keycloak.keys.KeyProvider
+  updated: false
+- config:
+    kc.user.profile.config: '{"attributes":[{"name":"username","displayName":"${username}","validations":{"length":{"min":3,"max":255},"username-prohibited-characters":{},"up-username-not-idn-homograph":{}},"permissions":{"view":["admin","user"],"edit":["admin","user"]},"multivalued":false},{"name":"email","displayName":"${email}","validations":{"email":{},"length":{"max":255}},"required":{"roles":["user"]},"permissions":{"view":["admin","user"],"edit":["admin","user"]},"multivalued":false}],"groups":[{"name":"user-metadata","displayHeader":"User metadata","displayDescription":"Attributes, which refer to user metadata"}]}'
+  id: 0e6b9c43-2d7f-4a15-b8e3-5f1a4c9d7e20
+  name: user-profile
+  parentId: demo
+  providerId: declarative-user-profile
+  providerType: org.keycloak.userprofile.UserProfileProvider
   updated: false
 defaultClientScopeIds:
 - basic
@@ -533,6 +661,7 @@ identityProviders:
   displayName: EUDI Wallet
   enabled: true
   firstBrokerLoginFlowId: b995b508-cc70-4734-ac31-b6174955f2e6
+  postBrokerLoginFlowId: c4a7e2d9-1f6b-4e83-9a5c-2d8b0f3e7a14
   id: ad08aa46-7523-464c-9f54-7c13216ec09d
   linkOnly: false
   providerId: oid4vp
@@ -554,7 +683,6 @@ identityProviders:
   displayName: BundID
   enabled: true
   firstBrokerLoginFlowId: b9394ea5-02f1-45d1-9467-81094c59b4d6
-  hideOnLogin: true
   id: 07c9d1cf-b512-4e2f-8cff-10438dbb76c6
   providerId: saml
   storeToken: false
@@ -566,7 +694,7 @@ masterAdminClient: master-realm
 name: demo
 refreshTokenMaxReuse: 0
 registrationAllowed: true
-registrationEmailAsUsername: false
+registrationEmailAsUsername: true
 registrationFlow: 7143bce8-94a7-4673-96c3-4f77a3e9e45b
 requiredActionProviders:
 - alias: UPDATE_PASSWORD
@@ -576,6 +704,14 @@ requiredActionProviders:
   name: Update Password
   priority: 57
   providerId: UPDATE_PASSWORD
+  updated: false
+- alias: CONFIGURE_TOTP
+  defaultAction: false
+  enabled: true
+  id: 7e4c2a91-8b5d-4f36-a1e0-3d9f6c2b8e45
+  name: Configure OTP
+  priority: 58
+  providerId: CONFIGURE_TOTP
   updated: false
 - alias: idp_link
   defaultAction: false
@@ -593,13 +729,13 @@ requiredActionProviders:
   priority: 130
   providerId: verifiable_credential_offer
   updated: false
-- alias: oid4vp-presentation
+- alias: backup-login-method
   defaultAction: false
   enabled: true
-  id: 5a3b0872-45a9-489e-8490-d9fc8bd9c197
-  name: Link EUDI wallet
-  priority: 1001
-  providerId: oid4vp-presentation
+  id: 1a9d5e37-6f2c-4b80-9e4a-c3b7d1f05a62
+  name: Add a backup login
+  priority: 140
+  providerId: backup-login-method
   updated: false
 requiredCredentials:
 - formLabel: password
@@ -614,11 +750,9 @@ ssoSessionIdleTimeout: 1800
 ssoSessionMaxLifespan: 36000
 updated: false
 requiredActionConfigs:
-- id: oid4vp-presentation
-  alias: oid4vp-presentation
-  providerId: oid4vp-presentation
+- id: backup-login-method
+  alias: backup-login-method
+  providerId: backup-login-method
   config:
-    identityProvider: wallet
-    credentialConfigurationId: custom-login
-    offerClientId: wallet
+    identityProvider: bundid
 verifiableCredentialsEnabled: true
