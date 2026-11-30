@@ -10,7 +10,6 @@ const actions = {
   "bundid-recovery": () => keycloak.login({ redirectUri, idpHint: "bundid", action: "oid4vp-presentation" }),
   "add-password": () => keycloak.login({ redirectUri, action: "UPDATE_PASSWORD" }),
   "link-bundid": () => keycloak.login({ redirectUri, action: "idp_link:bundid" }),
-  "link-wallet": () => keycloak.login({ redirectUri, action: "oid4vp-presentation" }),
   logout: () => keycloak.logout({ redirectUri }),
 };
 

@@ -158,8 +158,6 @@ business attributes of the account.
   credentials.
 - The credential offer page opens the wallet in a new tab ("Open in localhost:8085"). Approve there,
   close the tab and click "Continue".
-- "Link a new wallet" in the app asks a logged-in user for a PID and offers a login credential for
-  the wallet that presents it.
 - The app shows the ID token claims and the userinfo response.
 
 ## Files
@@ -295,7 +293,6 @@ The app starts required actions with keycloak-js:
 | Set a password | `kc_action=UPDATE_PASSWORD` |
 | Link BundID | `kc_action=idp_link:bundid` |
 | Lost your wallet? Recover with BundID | `kc_idp_hint=bundid` and `kc_action=oid4vp-presentation` |
-| Link a new wallet | `kc_action=oid4vp-presentation` |
 
 | Required action | From | Does |
 |---|---|---|
