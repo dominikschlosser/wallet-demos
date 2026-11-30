@@ -12,7 +12,7 @@ flows, and where each setting lives.
 |---|---|
 | [Keycloak](https://www.keycloak.org) | 26.8.2 |
 | [keycloak-extension-oid4vp](https://github.com/ba-itsys/keycloak-extension-oid4vp) | 0.18.0 |
-| [keycloak-extension-filestore](https://github.com/ba-itsys/keycloak-extension-filestore) | 3.2.1 with a patch, see [Limitations](#filestore) |
+| [keycloak-extension-filestore](https://github.com/ba-itsys/keycloak-extension-filestore) | 3.2.2 |
 | [keycloak-cassandra-extension](https://github.com/ba-itsys/keycloak-cassandra-extension) | 6.2.2 |
 | [keycloak-extension-bundid](https://github.com/ba-itsys/keycloak-extension-bundid) | 2.9.2 |
 | [bundid-simulator](https://github.com/ba-itsys/bundid-simulator) | 1.1.6 |
@@ -24,8 +24,7 @@ flows, and where each setting lives.
 docker compose up --build
 ```
 
-Then open http://localhost:3000. The first start takes a few minutes: it builds the filestore and
-waits for Cassandra.
+Then open http://localhost:3000. The first start takes a few minutes: it waits for Cassandra.
 
 | URL | Service |
 |---|---|
@@ -168,8 +167,7 @@ business attributes of the account.
 | Path | Content |
 |---|---|
 | `compose.yaml` | All services, Keycloak's server options |
-| `keycloak/Dockerfile` | Keycloak with the extensions and the patched filestore |
-| `keycloak/patches/` | The filestore patch, see [Limitations](#filestore) |
+| `keycloak/Dockerfile` | Keycloak with the extensions |
 | `keycloak/realm-config/demo.yaml` | The demo realm: identity providers, mappers, flows, required actions, keys |
 | `keycloak/realm-config/demo/` | Its clients, client scopes and roles |
 | `keycloak/wallet-ca.pem` | CA of the wallet's TLS certificates, in Keycloak's truststore |
@@ -274,7 +272,7 @@ credential claims into user session notes. Their sync mode is `FORCE`, see
 | `vc.binding_required`, `jwt` proofs, `vc.key_attestations_required` | same | Bound to a wallet key with a key attestation |
 | Mapper `oid4vp-bound-subject-mapper` | same | Fills `idp_link` and `pid_hash` from what the extension recorded when it linked the wallet |
 | Client `wallet`, `oid4vci.enabled` | `demo/clients/wallet.yaml` | The public client the offer is issued to |
-| `custom-login` as optional client scope | same | Without it Keycloak cannot issue the credential to the client. This is the assignment the filestore patch keeps |
+| `custom-login` as optional client scope | same | Without it Keycloak cannot issue the credential to the client. |
 | `oid4vci.attester_trust_idps: wallet-provider-trust` | same | Key attestations are checked against the wallet providers list |
 | Key component `login-credential-signing-key` | `demo.yaml` | ES256 key with a certificate of the demo's credential CA. Tokens keep the RS256 key |
 
@@ -360,21 +358,7 @@ verify.
 
 ### Filestore
 
-The demo builds filestore 3.2.1 from its release commit with
-[`keycloak/patches/filestore-oid4vc-client-scopes.patch`](keycloak/patches/filestore-oid4vc-client-scopes.patch).
-Filestore 3.2.1 compares the protocol of a client scope with the client's protocol, so an OpenID Connect
-client loses every OID4VC credential scope, without an error. Keycloak then refuses to issue the login
-credential ("No client scopes found"). The patch accepts the protocols Keycloak's
-`KeycloakModelUtils.getAcceptedClientScopeProtocols` returns, as Keycloak's JPA store does.
-
-The patch is the change of
-[filestore PR #148](https://github.com/ba-itsys/keycloak-extension-filestore/pull/148) and is temporary.
-Once a filestore release contains it, switch the Dockerfile to the released jar and delete the patch.
-
-The Cassandra extension 6.2.2 has the same problem for clients stored in Cassandra. Clients live in
-the filestore here.
-
-Other gaps of filestore 3.2.1:
+Gaps of filestore 3.2.2:
 
 - It needs Apache Commons Text, which neither Keycloak nor the filestore jar ships. Without it, every
   start after the first one fails. The Dockerfile adds it.
@@ -408,5 +392,5 @@ Other gaps of filestore 3.2.1:
 | The admin console does not show the demo realm | Keycloak grants the master realm's admin access only to realms it creates. Change the files in `keycloak/realm-config/` | |
 | A user who registered with the wallet has no password | Without a password or BundID, losing the login credential locks the user out | Same |
 | The registration form creates the account before the PID presentation | A failed or cancelled presentation leaves an account without password or wallet link, and its username is taken | Same |
-| "No client scopes found for credential configuration 'custom-login'" at the redemption of the pre-authorized code | Harmless: Keycloak then finds the scope in the realm. At issuance it means the filestore problem above and the issuance fails | Same |
+| "No client scopes found for credential configuration 'custom-login'" at the redemption of the pre-authorized code | Harmless: Keycloak then finds the scope in the realm | Same |
 | The BundID simulator does not sign its SAML responses | The `bundid` identity provider accepts unsigned ones, so anyone who knows a linked bPK2 can log in. A real BundID connection checks the signature | |
