@@ -4,10 +4,7 @@ const keycloak = new Keycloak({ url: "http://localhost:8080", realm: "demo", cli
 const redirectUri = window.location.origin + "/";
 
 const actions = {
-  "wallet-login": () => keycloak.login({ redirectUri, idpHint: "wallet" }),
-  register: () => keycloak.register({ redirectUri }),
   login: () => keycloak.login({ redirectUri }),
-  "bundid-recovery": () => keycloak.login({ redirectUri, idpHint: "bundid", action: "oid4vp-presentation" }),
   "add-password": () => keycloak.login({ redirectUri, action: "UPDATE_PASSWORD" }),
   "link-bundid": () => keycloak.login({ redirectUri, action: "idp_link:bundid" }),
   logout: () => keycloak.logout({ redirectUri }),

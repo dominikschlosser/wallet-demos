@@ -12,21 +12,16 @@
     <h1>Wallet login demo</h1>
 
     <section id="signed-out" hidden>
-      <p>Log in with the PID in your EUDI wallet. A wallet that also holds the login credential of this
-        demo logs in directly. With only the PID, Keycloak asks once for the username and password of your
-        account and then offers the login credential.</p>
+      <p>Log in with the PID in your EUDI wallet, with BundID or with a password, or register a new account.</p>
       <div class="actions">
-        <button data-action="wallet-login">Log in with the wallet</button>
-        <button data-action="register">Register with the wallet</button>
-        <button data-action="login">Log in with password</button>
-        <button data-action="bundid-recovery">Lost your wallet? Recover with BundID</button>
+        <button data-action="login">Log in</button>
       </div>
     </section>
 
     <section id="signed-in" hidden>
       <p>Logged in as <strong id="username"></strong><span id="login-method"></span>.</p>
-      <h2>Recovery</h2>
-      <p>Add a recovery method in case you lose your wallet or its login credential.</p>
+      <h2>Backup login</h2>
+      <p>Add another way to log in, in case you lose the one you use.</p>
       <div class="actions">
         <button data-action="add-password">Set a password</button>
         <button data-action="link-bundid">Link BundID</button>
