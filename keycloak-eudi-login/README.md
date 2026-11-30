@@ -86,8 +86,9 @@ flowchart TD
 
 ### Registration
 
-The account has no password. The PID presentation links it to the wallet, and the offer page hands
-out the login credential.
+The registration form asks for no password. The PID presentation links the account to the wallet,
+and the offer page hands out the login credential. Then Keycloak asks for a password and the app
+asks to link BundID. The user can skip both with "Cancel".
 
 ```mermaid
 sequenceDiagram
@@ -105,7 +106,12 @@ sequenceDiagram
   W->>KC: pre-authorized code, proof with key attestation
   KC->>W: login credential (idp_link, pid_hash)
   U->>KC: Continue
+  KC->>U: set a password? (kc_action=UPDATE_PASSWORD)
+  U->>KC: password or Cancel
   KC->>U: back to the app, logged in
+  U->>KC: link BundID? (kc_action=idp_link:bundid)
+  U->>KC: Continue to BundID, or Cancel
+  KC->>U: back to the app
 ```
 
 A registration that presents another account's login credential is refused
@@ -147,10 +153,10 @@ business attributes of the account.
 
 | Step | Do | Result |
 |---|---|---|
-| 1 | "Register with the wallet", enter a username, an email address and Erika's name, approve the PID, approve the offer | Account without a password, login credential in the wallet |
-| 2 | Log out, "Log in with the wallet" | Logged in with PID and login credential |
-| 3 | "Set a password" | Password set |
-| 4 | "Link BundID", "Continue". In the simulator enter any "fachlicher Kontext", click "Person übernehmen" | BundID linked |
+| 1 | "Register with the wallet", enter a username, an email address and Erika's name, approve the PID, approve the offer | Login credential in the wallet |
+| 2 | Set a password. At "Linking BundID" click "Continue", in the simulator enter any "fachlicher Kontext" and click "Person übernehmen" | Password set, BundID linked |
+| 3 | Log out, "Log in with the wallet" | Logged in with PID and login credential |
+| 4 | Log out, "Log in with password" | Logged in with the password |
 | 5 | Delete the login credential in the web wallet ("Delete" on its card), log out, "Log in with the wallet" | Asks for username and password, links the wallet, offers a new login credential |
 | 6 | Delete it again, log out, "Lost your wallet? Recover with BundID" | BundID login, PID presentation, new login credential |
 
@@ -158,6 +164,8 @@ business attributes of the account.
   credentials.
 - The credential offer page opens the wallet in a new tab ("Open in localhost:8085"). Approve there,
   close the tab and click "Continue".
+- A user who skipped the password or BundID in step 2 can add them later with "Set a password" and
+  "Link BundID" in the app.
 - "Link a new wallet" in the app asks a logged-in user for a PID and offers a login credential for
   the wallet that presents it.
 - The app shows the ID token claims and the userinfo response.
@@ -292,6 +300,7 @@ The app starts required actions with keycloak-js:
 
 | App button | Request |
 |---|---|
+| Register with the wallet | `kc_action=UPDATE_PASSWORD` on the registration request. When it returns, the app starts `kc_action=idp_link:bundid` |
 | Set a password | `kc_action=UPDATE_PASSWORD` |
 | Link BundID | `kc_action=idp_link:bundid` |
 | Lost your wallet? Recover with BundID | `kc_idp_hint=bundid` and `kc_action=oid4vp-presentation` |
@@ -391,7 +400,7 @@ Gaps of filestore 3.2.2:
 | The wallet keeps everything in memory | After a wallet restart the login credentials are gone and a wallet login asks for the password, as in step 5 | |
 | The trust list signers, access and registration certificates in `demo.yaml` expire on 2027-11-27 | Take new ones from the wallet ("Trust & certificates", "Registrar") and replace them in the file | |
 | The demo realm uses the master realm's own admin client `master-realm` | Deleting the demo realm deletes `master-realm` with it, and the admin console of the master realm stops working | |
-| A user who registered with the wallet has no password | Without a password or BundID, losing the login credential locks the user out | Same |
+| A user can skip the password and BundID at registration | Without a password or BundID, losing the login credential locks the user out | Same |
 | The registration form creates the account before the PID presentation | A failed or cancelled presentation leaves an account without password or wallet link, and its username is taken | Same |
 | "No client scopes found for credential configuration 'custom-login'" at the redemption of the pre-authorized code | Harmless: Keycloak then finds the scope in the realm | Same |
 | The BundID simulator does not sign its SAML responses | The `bundid` identity provider accepts unsigned ones, so anyone who knows a linked bPK2 can log in. A real BundID connection checks the signature | |
