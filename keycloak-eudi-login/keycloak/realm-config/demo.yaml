@@ -512,6 +512,24 @@ identityProviderMappers:
   identityProviderMapper: saml-bundid-session-attribute-idp-mapper
   name: placeOfBirth
   updated: false
+- config:
+    syncMode: FORCE
+    attribute: login_method
+    attribute.value: wallet
+  id: 200a3136-a814-4755-b49e-070c437190dc
+  identityProviderAlias: wallet
+  identityProviderMapper: hardcoded-user-session-attribute-idp-mapper
+  name: login_method
+  updated: false
+- config:
+    syncMode: FORCE
+    attribute: login_method
+    attribute.value: bundid
+  id: e0783b55-04af-4bc5-8c27-0f0df5fc7ea8
+  identityProviderAlias: bundid
+  identityProviderMapper: hardcoded-user-session-attribute-idp-mapper
+  name: login_method
+  updated: false
 identityProviders:
 - addReadTokenRoleOnCreate: false
   alias: pid-trust

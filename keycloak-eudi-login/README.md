@@ -375,7 +375,11 @@ the place of birth as session notes.
 ### Claims in the ID token and userinfo
 
 The client `demo/clients/demo-app.yaml` maps the session notes to claims with
-`oidc-usersessionmodel-note-mapper`:
+`oidc-usersessionmodel-note-mapper`. The identity providers `wallet` and `bundid` set the note
+`login_method` with `hardcoded-user-session-attribute-idp-mapper`. When a user registers or
+recovers an account with the wallet, the note is `wallet`. The `bundid` mapper also runs when a user links
+BundID: at registration, as backup login or with "Link BundID". After such a link the note is
+`bundid`, whatever the user logged in with.
 
 | Claim | Source |
 |---|---|
@@ -410,7 +414,7 @@ verify.
 | Credential ids `pid`, `custom_login` | `credentialSets`, `principalAttributes`, the mappers' `credential.id` |
 | `credentialConfigurationId: custom-login`, `offerClientId: wallet` | `wallet-subject-binding`, `wallet-post-login-subject-binding` and `wallet-registration-presentation` must name `vc.credential_configuration_id` of `custom-login.yaml` and the client `wallet` |
 | BundID alias `bundid` | `identityProvider` in the config `registration-method` and in `requiredActionConfigs` of `backup-login-method`, `kc_action=idp_link:bundid` in `app/app.js` |
-| Session note names | The identity provider mappers write them (`pid_*`, `idp_link`, `pid_hash`, `bundid_*`), the `demo-app` mappers read them |
+| Session note names | The identity provider mappers write them (`pid_*`, `idp_link`, `pid_hash`, `bundid_*`, `login_method`), the `demo-app` mappers read them |
 | Signing key | `vc.signing_key_id` of `custom-login.yaml` is the kid of `login-credential-signing-key`, the SHA-256 of its public key |
 | Credential CA | `login-credential-trust`, the certificate of `login-credential-signing-key`, `wallet-config/custom-login-ca.pem` |
 | Wallet seed | `EUDI_DEV_SEED`, every pinned wallet certificate, `keycloak/wallet-ca.pem` |

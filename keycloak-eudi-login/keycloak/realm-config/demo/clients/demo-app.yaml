@@ -21,7 +21,7 @@ name: Wallet login demo app
 protocol: openid-connect
 protocolMappers:
 - config:
-    user.session.note: identity_provider
+    user.session.note: login_method
     id.token.claim: 'true'
     access.token.claim: 'false'
     claim.name: login_method
