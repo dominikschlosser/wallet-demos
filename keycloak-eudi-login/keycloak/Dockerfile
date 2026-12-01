@@ -9,6 +9,11 @@ COPY registration /src
 WORKDIR /src
 RUN --mount=type=cache,target=/root/.m2 mvn -B -q -s /root/maven-settings.xml verify
 
+FROM ${MAVEN_IMAGE} AS datastax-timeout
+COPY datastax-timeout/application.conf /src/application.conf
+WORKDIR /src
+RUN jar cf datastax-timeout.jar application.conf
+
 FROM ${KEYCLOAK_IMAGE}
 
 ARG MAVEN_REPOSITORY
@@ -31,3 +36,4 @@ RUN chown keycloak /opt/keycloak/providers/*.jar \
     && install -d -o keycloak /opt/keycloak/data/filestore
 USER keycloak
 COPY --chown=keycloak themes/ /opt/keycloak/themes/
+COPY --from=datastax-timeout --chown=keycloak /src/datastax-timeout.jar /opt/keycloak/providers/
