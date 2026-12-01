@@ -1,0 +1,9 @@
+<settings>
+  <mirrors>
+    <mirror>
+      <id>repository</id>
+      <mirrorOf>*</mirrorOf>
+      <url>${env.MAVEN_REPOSITORY}</url>
+    </mirror>
+  </mirrors>
+</settings>

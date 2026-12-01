@@ -36,6 +36,25 @@ Then open http://localhost:3000. The first start takes a few minutes: it builds 
 | https://localhost:8086 | eudi-dev issuer: the PIDs' status list |
 | http://localhost:8090 | BundID simulator |
 
+Other image names and a Maven mirror can be set in the environment or in a `.env` file next to
+`compose.yaml`:
+
+| Variable | Default |
+|---|---|
+| `EUDI_DEV_IMAGE` | `ghcr.io/eudi-dev/eudi-dev:v3.11.1` |
+| `CASSANDRA_IMAGE` | `cassandra:5.0` |
+| `BUNDID_SIMULATOR_IMAGE` | `ghcr.io/ba-itsys/bundid-simulator:v1.1.6` |
+| `NGINX_IMAGE` | `nginx:1.29-alpine` |
+| `ALPINE_IMAGE` | `alpine:3.22` |
+| `KEYCLOAK_IMAGE` | `quay.io/keycloak/keycloak:26.8.2`, the base of the Keycloak build |
+| `MAVEN_IMAGE` | `maven:3.9.11-eclipse-temurin-21`, builds `keycloak/registration/` |
+| `MAVEN_REPOSITORY` | `https://repo1.maven.org/maven2`, for the extension jars and the Maven build |
+| `DEMO_KEYCLOAK_IMAGE` | `keycloak-eudi-login-keycloak`, the name of the built Keycloak image |
+
+The Dockerfile checks the extension jars against their SHA-256, so a mirror must serve the same
+files. `docker compose build` then `docker compose push keycloak` pushes the built image to the
+registry in `DEMO_KEYCLOAK_IMAGE`. A mirror that needs a login does not work.
+
 Keycloak starts without accounts. `docker compose down -v` deletes the accounts and the master realm.
 The app loads keycloak-js from jsdelivr, so the browser needs internet access.
 
@@ -201,6 +220,7 @@ business attributes of the account.
 |---|---|
 | `compose.yaml` | All services, Keycloak's server options |
 | `keycloak/Dockerfile` | Keycloak with the extensions and the providers of `keycloak/registration/` |
+| `keycloak/maven-settings.xml` | Sends the Maven build to `MAVEN_REPOSITORY` |
 | `keycloak/registration/` | Maven module: the registration method page, its condition, the backup login action, with their template and messages, and the step that replaces the wallet link |
 | `keycloak/realm-config/demo.yaml` | The demo realm: identity providers, mappers, flows, required actions, keys |
 | `keycloak/realm-config/demo/` | Its clients, client scopes and roles |

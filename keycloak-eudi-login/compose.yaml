@@ -2,7 +2,7 @@ name: keycloak-eudi-login
 
 services:
   net:
-    image: alpine:3.22
+    image: ${ALPINE_IMAGE:-alpine:3.22}
     command: ["sleep", "infinity"]
     init: true
     ports:
@@ -13,7 +13,7 @@ services:
       - "127.0.0.1:8090:8090"
 
   wallet:
-    image: ghcr.io/eudi-dev/eudi-dev:v3.11.1
+    image: ${EUDI_DEV_IMAGE:-ghcr.io/eudi-dev/eudi-dev:v3.11.1}
     network_mode: service:net
     command: ["wallet", "serve", "--config", "/config"]
     environment:
@@ -29,7 +29,7 @@ services:
       retries: 30
 
   cassandra:
-    image: cassandra:5.0
+    image: ${CASSANDRA_IMAGE:-cassandra:5.0}
     network_mode: service:net
     stop_grace_period: 60s
     environment:
@@ -45,13 +45,20 @@ services:
       start_period: 30s
 
   bundid-simulator:
-    image: ghcr.io/ba-itsys/bundid-simulator:v1.1.6
+    image: ${BUNDID_SIMULATOR_IMAGE:-ghcr.io/ba-itsys/bundid-simulator:v1.1.6}
     network_mode: service:net
     environment:
       SERVER_PORT: "8090"
 
   keycloak:
-    build: keycloak
+    image: ${DEMO_KEYCLOAK_IMAGE:-keycloak-eudi-login-keycloak}
+    pull_policy: build
+    build:
+      context: keycloak
+      args:
+        - KEYCLOAK_IMAGE
+        - MAVEN_IMAGE
+        - MAVEN_REPOSITORY
     network_mode: service:net
     stop_grace_period: 30s
     command:
@@ -99,7 +106,7 @@ services:
         condition: service_healthy
 
   app:
-    image: nginx:1.29-alpine
+    image: ${NGINX_IMAGE:-nginx:1.29-alpine}
     network_mode: service:net
     volumes:
       - ./app:/usr/share/nginx/html:ro
